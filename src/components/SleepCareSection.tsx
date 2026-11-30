@@ -543,10 +543,10 @@ export function SleepCareSection({
   const isMoonCenterShadowed = moonPhase.illuminationPct < 52;
 
   return (
-    <section id="sleep-care" className="scroll-mt-20 md:scroll-mt-28 py-20 lg:py-24">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-10">
-        <div className="space-y-2 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[#E6A15C]">
+    <section id="sleep-care" className="scroll-mt-16 md:scroll-mt-28 py-10 sm:py-16 lg:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-5 sm:space-y-10">
+        <div className="space-y-1.5 sm:space-y-2 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-medium text-[#E6A15C]">
             <span>05. 수면 호흡 케어</span>
             <span aria-hidden="true" className="text-[#A8A199]">
               ·
@@ -559,24 +559,27 @@ export function SleepCareSection({
             </span>
             <LunarLiveBadge moonPhase={moonPhase} popoverAlign="left" />
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
+          <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
             오로라 밤하늘 아래서 숨을 고르고 깊은 잠에 드는 시간
           </h2>
-          <p className="text-sm sm:text-base text-[#A8A199] leading-relaxed text-balance">
-            실시간 마스터 클록과 동기화된{' '}
-            <span className="whitespace-nowrap">4-7-8 달빛 호흡</span>에 맞춰 별빛과 반딧불이가 숨 쉬듯 오갑니다.
-            <br className="desktop-br" />
-            {' '}잠든 뒤에는 10초{' '}
-            <span className="whitespace-nowrap">자동 페이드아웃</span>{' '}
-            <span className="whitespace-nowrap">수면 타이머</span>로 포근한 밤을 마무리합니다.
+          <p className="text-xs sm:text-base text-[#A8A199] leading-relaxed text-balance">
+            <span className="sm:hidden">실시간 4-7-8 호흡 가이드와 10초 자동 페이드아웃 타이머를 제공합니다.</span>
+            <span className="hidden sm:inline">
+              실시간 마스터 클록과 동기화된{' '}
+              <span className="whitespace-nowrap">4-7-8 달빛 호흡</span>에 맞춰 별빛과 반딧불이가 숨 쉬듯 오갑니다.
+              <br className="desktop-br" />
+              {' '}잠든 뒤에는 10초{' '}
+              <span className="whitespace-nowrap">자동 페이드아웃</span>{' '}
+              <span className="whitespace-nowrap">수면 타이머</span>로 포근한 밤을 마무리합니다.
+            </span>
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
           {/* Left: Luminous Aurora Night-Sky & Moonlit Lake 4-7-8 Breathing Sanctuary */}
           <div
             ref={sanctuaryRef}
-            className="relative overflow-hidden rounded-2xl border border-[rgba(243,236,225,0.16)] bg-[#091024] p-6 sm:p-8 flex flex-col items-center justify-between text-center gap-6 lg:col-span-6 shadow-2xl min-h-[540px]"
+            className="relative overflow-hidden rounded-2xl border border-[rgba(243,236,225,0.16)] bg-[#091024] p-4 sm:p-8 flex flex-col items-center justify-between text-center gap-4 sm:gap-6 lg:col-span-6 shadow-2xl min-h-[410px] sm:min-h-[540px]"
           >
             {/* Real-Time Aurora, Twinkling Stars, Breath-Synced Fireflies & Lake Shimmer Canvas */}
             <canvas
@@ -632,7 +635,7 @@ export function SleepCareSection({
             {/* Central Full Moon Orb + 3-Layer Staggered Moonlight Aura Rings + SVG Phase Progress */}
             <div
               ref={moonStageRef}
-              className="relative z-10 flex h-64 w-64 items-center justify-center"
+              className="relative z-10 flex h-52 w-52 sm:h-64 sm:w-64 items-center justify-center"
             >
               {/* Soft Ambient Moon Corona */}
               <div
@@ -784,7 +787,7 @@ export function SleepCareSection({
           </div>
 
           {/* Right: Sleep Fade-Out Timer + Night Dimmer Mode */}
-          <div className="starlight-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 lg:col-span-6">
+          <div className="starlight-glass rounded-2xl p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 lg:col-span-6">
             <div className="space-y-4">
               <div className="space-y-1">
                 <div className="text-xs font-medium text-[#E6A15C]">

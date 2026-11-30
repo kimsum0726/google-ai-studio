@@ -795,7 +795,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="starlight-solid fixed bottom-36 md:bottom-24 right-4 sm:right-6 z-50 rounded-xl border border-[#E6A15C]/45 px-4 py-2.5 text-xs font-medium text-[#F3ECE1] shadow-xl"
+            className="starlight-solid fixed bottom-20 md:bottom-24 right-4 sm:right-6 z-50 rounded-xl border border-[#E6A15C]/45 px-4 py-2.5 text-xs font-medium text-[#F3ECE1] shadow-xl"
           >
             {toastMessage}
           </div>

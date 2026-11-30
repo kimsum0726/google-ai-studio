@@ -16,8 +16,8 @@ export function Footer({
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
-    <footer className="border-t border-[rgba(243,236,225,0.1)] bg-[#0A0C12]/85 pt-12 pb-36 md:pb-28">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-8">
+    <footer className="border-t border-[rgba(243,236,225,0.1)] bg-[#0A0C12]/85 pt-8 pb-24 sm:pt-12 md:pb-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-6 sm:space-y-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
           {/* Brand Slogan */}
           <div className="space-y-2.5 md:col-span-5">

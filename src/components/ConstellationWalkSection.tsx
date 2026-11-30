@@ -1060,12 +1060,12 @@ export function ConstellationWalkSection({
   return (
     <section
       id="birthday-constellation"
-      className="scroll-mt-20 md:scroll-mt-28 py-20 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
+      className="scroll-mt-16 md:scroll-mt-28 py-10 sm:py-16 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-5 sm:space-y-8">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-2 max-w-3xl">
+        <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-1.5 sm:space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#E6A15C] font-medium">
               <span>04. 생일 별자리 &amp; 밤하늘 산책</span>
               <span aria-hidden="true" className="text-[#A8A199]">
@@ -1075,20 +1075,23 @@ export function ConstellationWalkSection({
                 완성한 별자리 {completedIds.length} / {CONSTELLATIONS.length}
               </span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
+            <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
               내 생일 별자리를 찾아 밤하늘을 이어 보세요
             </h2>
-            <p className="text-sm sm:text-base text-[#A8A199] leading-relaxed text-balance">
-              태어난 월·일을 선택하거나 아래{' '}
-              <span className="whitespace-nowrap">12궁 별자리</span>를 누르면 해당 별자리로 정확히 이동합니다.
-              <br className="desktop-br" />
-              {' '}별을 이을 때마다 잔잔한{' '}
-              <span className="whitespace-nowrap">오르골 음</span>이 흐르고, 완성 후에는 나만의{' '}
-              <span className="whitespace-nowrap">별똥별 소원</span>을 띄울 수 있습니다.
+            <p className="text-xs sm:text-base text-[#A8A199] leading-relaxed text-balance">
+              <span className="sm:hidden">생일을 고르거나 별을 이어 나만의 별똥별 소원을 띄워 보세요.</span>
+              <span className="hidden sm:inline">
+                태어난 월·일을 선택하거나 아래{' '}
+                <span className="whitespace-nowrap">12궁 별자리</span>를 누르면 해당 별자리로 정확히 이동합니다.
+                <br className="desktop-br" />
+                {' '}별을 이을 때마다 잔잔한{' '}
+                <span className="whitespace-nowrap">오르골 음</span>이 흐르고, 완성 후에는 나만의{' '}
+                <span className="whitespace-nowrap">별똥별 소원</span>을 띄울 수 있습니다.
+              </span>
             </p>
           </div>
 
-          <label className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722] px-3.5 text-xs font-medium text-[#D8D1C7] cursor-pointer shrink-0">
+          <label className="inline-flex min-h-[42px] sm:min-h-[48px] items-center gap-2 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722] px-3.5 text-xs font-medium text-[#D8D1C7] cursor-pointer shrink-0 self-start lg:self-auto">
             <input
               type="checkbox"
               checked={autoAdvance}
@@ -1182,9 +1185,9 @@ export function ConstellationWalkSection({
         {/* Panoramic Night Sky Walk Canvas */}
         <div
           id="starlight-walk"
-          className="starlight-glass overflow-hidden rounded-2xl p-2.5 sm:p-3.5 space-y-3 scroll-mt-24"
+          className="starlight-glass overflow-hidden rounded-2xl p-2 sm:p-3.5 space-y-2.5 sm:space-y-3 scroll-mt-20"
         >
-          <div className="relative h-[380px] sm:h-[460px] lg:h-[510px] w-full overflow-hidden rounded-xl border border-[rgba(243,236,225,0.12)] bg-[#070910]">
+          <div className="relative h-[280px] sm:h-[440px] lg:h-[510px] w-full overflow-hidden rounded-xl border border-[rgba(243,236,225,0.12)] bg-[#070910]">
             <canvas
               ref={canvasRef}
               onPointerDown={handlePointerDown}

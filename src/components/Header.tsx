@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ChevronRight,
   Headphones,
   Info,
+  Menu,
   Moon,
   Play,
   Search,
@@ -52,10 +53,27 @@ export function Header({
 }: HeaderProps) {
   const [hoveredMenu, setHoveredMenu] = useState<GnbMenuItem | null>(null);
   const [activePopover, setActivePopover] = useState<'none' | 'search' | 'presets' | 'engine'>('none');
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [tempMonth, setTempMonth] = useState(birthMonth);
   const [tempDay, setTempDay] = useState(birthDay);
+
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileDrawerOpen]);
 
   const filteredSigns = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -71,6 +89,7 @@ export function Header({
   const handleMenuClick = (sectionId: SectionId) => {
     setHoveredMenu(null);
     setActivePopover('none');
+    setMobileDrawerOpen(false);
     onScrollToSection(sectionId);
   };
 
@@ -160,9 +179,9 @@ export function Header({
         </div>
       </div>
 
-      {/* Tier 2: Main GNB Bar (Mobile <768px: Clean Brand Wordmark Only; >=768px: Logo + 5 GNB Links + Utility Icons) */}
-      <div className="mx-auto flex max-w-[1440px] items-center justify-center md:justify-between gap-4 lg:gap-6 px-4 py-3 md:py-2.5 sm:px-6 xl:px-10">
-        {/* Left / Mobile Center: Bold Brand Wordmark */}
+      {/* Tier 2: Main GNB Bar (Mobile <768px: Logo + Right Hamburger Button; >=768px: Logo + 5 GNB Links + Utility Icons) */}
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 lg:gap-6 px-4 py-2 md:py-2.5 sm:px-6 xl:px-10">
+        {/* Left: Bold Brand Wordmark */}
         <a
           href="#top"
           onClick={(e) => {
@@ -170,11 +189,24 @@ export function Header({
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setHoveredMenu(null);
             setActivePopover('none');
+            setMobileDrawerOpen(false);
           }}
           className="font-display text-lg sm:text-xl font-bold tracking-[0.08em] text-[#F3ECE1] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#E6A15C] rounded-sm"
         >
           SOUNDSCAPE
         </a>
+
+        {/* Mobile (<768px) Right-Aligned Hamburger Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileDrawerOpen(true)}
+          aria-label="메뉴 열기"
+          aria-expanded={mobileDrawerOpen}
+          aria-controls="mobile-nav-drawer"
+          className="md:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#111520] text-[#F3ECE1] hover:border-[#E6A15C]/60 hover:text-[#E6A15C] transition-colors cursor-pointer shrink-0"
+        >
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
 
         {/* Center: 5 Category GNB Links (100% synced order, Tablet/Desktop >=768px) */}
         <nav
@@ -445,6 +477,96 @@ export function Header({
         </div>
       )}
 
+      {/* Mobile Slide-Over Drawer Menu (<768px) */}
+      {mobileDrawerOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="모바일 빠른 섹션 이동 메뉴"
+          className="md:hidden fixed inset-0 z-50 flex justify-end"
+        >
+          {/* Dimmed Glass Backdrop */}
+          <button
+            type="button"
+            aria-label="메뉴 배경 닫기"
+            onClick={() => setMobileDrawerOpen(false)}
+            className="absolute inset-0 bg-[#05070D]/72 backdrop-blur-sm cursor-pointer"
+          />
+
+          {/* Slide Drawer Panel */}
+          <aside className="relative z-10 flex h-full w-[min(82vw,320px)] flex-col justify-between border-l border-[rgba(243,236,225,0.14)] bg-[#0B0F1A]/94 backdrop-blur-xl shadow-2xl">
+            <div>
+              <div className="flex items-center justify-between border-b border-[rgba(243,236,225,0.1)] px-5 py-3.5">
+                <span className="font-display text-base font-bold tracking-[0.08em] text-[#F3ECE1]">
+                  SOUNDSCAPE
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerOpen(false)}
+                  aria-label="메뉴 닫기"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#131826] text-[#D8D1C7] hover:text-[#F3ECE1] cursor-pointer"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <nav aria-label="모바일 섹션 목록" className="p-4 space-y-1.5">
+                {GNB_ITEMS.map((item, idx) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleMenuClick(item.id)}
+                      className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#E6A15C]/18 border border-[#E6A15C]/55 text-[#E6A15C] font-semibold'
+                          : 'border border-transparent text-[#E6DFD3] hover:bg-[#141926]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2.5 text-sm">
+                        <span className="font-mono-num text-[11px] text-[#E6A15C]/80">
+                          0{idx + 1}
+                        </span>
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronRight
+                        className={`h-4 w-4 ${isActive ? 'text-[#E6A15C]' : 'text-[#7D776F]'}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="border-t border-[rgba(243,236,225,0.1)] p-4 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleNightDimmer();
+                  setMobileDrawerOpen(false);
+                }}
+                aria-pressed={nightDimmer}
+                className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                  nightDimmer
+                    ? 'bg-[#E6A15C] text-[#0D1017]'
+                    : 'border border-[#E6A15C]/50 bg-[#E6A15C]/14 text-[#E6A15C] hover:bg-[#E6A15C]/22'
+                }`}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  <span>취침 딤머 모드</span>
+                </span>
+                <span className="font-mono-num text-xs">
+                  {nightDimmer ? 'ON' : 'OFF'}
+                </span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
     </header>
   );
 }

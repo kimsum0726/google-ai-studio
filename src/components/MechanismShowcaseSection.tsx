@@ -574,11 +574,11 @@ export function MechanismShowcaseSection({
   return (
     <section
       id="musicbox-3d"
-      className="scroll-mt-20 md:scroll-mt-28 relative overflow-hidden border-b border-[rgba(243,236,225,0.06)] py-10 sm:py-14"
+      className="scroll-mt-16 md:scroll-mt-28 relative overflow-hidden border-b border-[rgba(243,236,225,0.06)] py-8 sm:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-10">
         {/* Minimal Top Editorial Header */}
-        <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-3 sm:mb-4 flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#E6A15C]">
               <span>03. 3D 아스트롤라베</span>
@@ -592,10 +592,10 @@ export function MechanismShowcaseSection({
                 ·
               </span>
               <span style={{ color: activeElement.hexAccent }}>{activeElement.label}</span>
-              <span aria-hidden="true" className="text-[#A8A199]">
+              <span aria-hidden="true" className="hidden sm:inline text-[#A8A199]">
                 ·
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#F6D593]">
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[#F6D593]">
                 <MoonPhaseGlyph ageFrac={moonPhase.ageFrac} size={14} />
                 <span>
                   오늘 밤의 달 · {moonPhase.phaseKo} ({moonPhase.illuminationPct}%)
@@ -610,16 +610,19 @@ export function MechanismShowcaseSection({
                 </>
               )}
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
+            <h2 className="font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
               아스트롤라베 투르비옹 7층 정밀 분해도
             </h2>
             <p className="text-xs sm:text-sm text-[#A8A199] text-balance">
-              별자리를 선택하면 다이얼 위{' '}
-              <span className="whitespace-nowrap">3D 별자리 부조</span>와{' '}
-              <span className="whitespace-nowrap">4원소 코어 광원</span>,{' '}
-              <span className="whitespace-nowrap">베젤 심볼</span>이 즉시 전환됩니다.
-              <br className="desktop-br" />
-              {' '}화면을 드래그해 아스트롤라베를 360° 자유롭게 회전하며 구조를 살펴보세요.
+              <span className="sm:hidden">별자리를 고르고 화면을 드래그해 7층 투르비옹 구조를 회전해 보세요.</span>
+              <span className="hidden sm:inline">
+                별자리를 선택하면 다이얼 위{' '}
+                <span className="whitespace-nowrap">3D 별자리 부조</span>와{' '}
+                <span className="whitespace-nowrap">4원소 코어 광원</span>,{' '}
+                <span className="whitespace-nowrap">베젤 심볼</span>이 즉시 전환됩니다.
+                <br className="desktop-br" />
+                {' '}화면을 드래그해 아스트롤라베를 360° 자유롭게 회전하며 구조를 살펴보세요.
+              </span>
             </p>
           </div>
 
@@ -629,7 +632,7 @@ export function MechanismShowcaseSection({
               onClick={() => {
                 cameraResetRef.current = true;
               }}
-              className="starlight-solid inline-flex min-h-[48px] md:min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-[#D8D1C7] hover:border-[#E6A15C]/65 hover:text-[#E6A15C] transition-colors cursor-pointer whitespace-nowrap"
+              className="starlight-solid inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-[#D8D1C7] hover:border-[#E6A15C]/65 hover:text-[#E6A15C] transition-colors cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>시점 초기화</span>
@@ -638,7 +641,7 @@ export function MechanismShowcaseSection({
         </div>
 
         {/* Full-Width Unobstructed 3D Horological Viewport */}
-        <div className="relative h-[560px] sm:h-[650px] lg:h-[710px] w-full">
+        <div className="relative h-[360px] sm:h-[620px] lg:h-[710px] w-full">
           <div
             ref={mountRef}
             className="h-full w-full cursor-grab active:cursor-grabbing touch-pan-y"
@@ -746,11 +749,11 @@ export function MechanismShowcaseSection({
         </div>
 
         {/* Collapsible Unified Bottom Control Dock */}
-        <div className="mt-3 flex flex-col items-center">
+        <div className="mt-2 sm:mt-3 flex flex-col items-center">
           <button
             type="button"
             onClick={() => setDockCollapsed((prev) => !prev)}
-            className="starlight-solid inline-flex min-h-[48px] md:min-h-[34px] items-center gap-1.5 rounded-t-xl border-b-0 px-4 py-1.5 text-[11px] font-medium text-[#D8D1C7] hover:text-[#E6A15C] cursor-pointer"
+            className="starlight-solid inline-flex min-h-[38px] md:min-h-[34px] items-center gap-1.5 rounded-t-xl border-b-0 px-4 py-1.5 text-[11px] font-medium text-[#D8D1C7] hover:text-[#E6A15C] cursor-pointer"
           >
             {dockCollapsed ? (
               <>
@@ -766,10 +769,10 @@ export function MechanismShowcaseSection({
           </button>
 
           {!dockCollapsed && (
-            <div className="starlight-solid w-full max-w-[1120px] rounded-2xl p-3.5 sm:p-4 space-y-3.5 shadow-2xl">
+            <div className="starlight-solid w-full max-w-[1120px] rounded-2xl p-3 sm:p-4 space-y-2.5 sm:space-y-3.5 shadow-2xl">
               {/* Row 1: 4 One-Click Stage Buttons + Explode Slider (Vertical Stack on Mobile) */}
-              <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5">
+              <div className="flex flex-col gap-2.5 sm:gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5">
                   {EXPLODE_STAGES.map((stage) => {
                     const active = Math.abs(explodeRatio - stage.value) < 0.04;
                     return (
@@ -777,7 +780,7 @@ export function MechanismShowcaseSection({
                         key={stage.id}
                         type="button"
                         onClick={() => setExplodeRatio(stage.value)}
-                        className={`min-h-[48px] md:min-h-[40px] rounded-xl px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`min-h-[40px] rounded-xl px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? 'bg-[#E6A15C] text-[#0D1017] font-semibold'
                             : 'border border-[rgba(243,236,225,0.12)] bg-[#141926] text-[#D8D1C7] hover:border-[#E6A15C]/55 hover:text-[#F3ECE1]'

@@ -77,12 +77,12 @@ export function SoundMixerSection({
   return (
     <section
       id="sound-library"
-      className="scroll-mt-20 md:scroll-mt-28 py-20 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
+      className="scroll-mt-16 md:scroll-mt-28 py-10 sm:py-16 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-5 sm:space-y-8">
         {/* Section Header + Global Quick Utilities */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-1.5 max-w-3xl">
+        <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-1 sm:space-y-1.5 max-w-3xl">
             <div className="flex items-center gap-2 text-xs text-[#E6A15C] font-medium">
               <span>02. 사운드 라이브러리</span>
               <span aria-hidden="true" className="text-[#A8A199]">
@@ -92,33 +92,36 @@ export function SoundMixerSection({
                 {activeCount} / {SOUND_TRACKS.length} 활성 중
               </span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
+            <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
               포근한 밤을 채우는 14가지 소리
             </h2>
-            <p className="text-sm sm:text-base text-[#A8A199] leading-relaxed text-balance">
-              각 이미지를 눌러 소리를 켜고 볼륨과{' '}
-              <span className="whitespace-nowrap">좌우 입체 밸런스(L · C · R)</span>를 조절해
-              <br className="desktop-br" />
-              {' '}나만의 포근한 <span className="whitespace-nowrap">수면 환경</span>을 완성하세요.
+            <p className="text-xs sm:text-base text-[#A8A199] leading-relaxed text-balance">
+              <span className="sm:hidden">카드를 터치해 소리를 켜고 볼륨·입체 위치를 조절하세요.</span>
+              <span className="hidden sm:inline">
+                각 이미지를 눌러 소리를 켜고 볼륨과{' '}
+                <span className="whitespace-nowrap">좌우 입체 밸런스(L · C · R)</span>를 조절해
+                <br className="desktop-br" />
+                {' '}나만의 포근한 <span className="whitespace-nowrap">수면 환경</span>을 완성하세요.
+              </span>
             </p>
           </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={onShuffleMix}
-            className="btn-tactile inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722]/90 px-4 text-xs sm:text-sm font-medium text-[#F3ECE1] hover:border-[#E6A15C]/55 whitespace-nowrap cursor-pointer"
+            className="btn-tactile inline-flex min-h-[42px] sm:min-h-[48px] items-center gap-1.5 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722]/90 px-3 sm:px-4 text-xs sm:text-sm font-medium text-[#F3ECE1] hover:border-[#E6A15C]/55 whitespace-nowrap cursor-pointer"
           >
-            <Shuffle className="h-4 w-4 text-[#E6A15C]" aria-hidden="true" />
+            <Shuffle className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#E6A15C]" aria-hidden="true" />
             <span>랜덤 조합</span>
           </button>
 
           <button
             type="button"
             onClick={onResetMix}
-            className="btn-tactile inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722]/90 px-4 text-xs sm:text-sm font-medium text-[#A8A199] hover:text-[#F3ECE1] whitespace-nowrap cursor-pointer"
+            className="btn-tactile inline-flex min-h-[42px] sm:min-h-[48px] items-center gap-1.5 rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#141722]/90 px-3 sm:px-4 text-xs sm:text-sm font-medium text-[#A8A199] hover:text-[#F3ECE1] whitespace-nowrap cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>초기화</span>
           </button>
 
@@ -128,9 +131,9 @@ export function SoundMixerSection({
               setIsSaving((prev) => !prev);
               setSaveError(null);
             }}
-            className="btn-tactile inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[#E6A15C]/45 bg-[#E6A15C]/15 px-4 text-xs sm:text-sm font-semibold text-[#E6A15C] hover:bg-[#E6A15C]/25 whitespace-nowrap cursor-pointer"
+            className="btn-tactile inline-flex min-h-[42px] sm:min-h-[48px] items-center gap-1.5 rounded-xl border border-[#E6A15C]/45 bg-[#E6A15C]/15 px-3 sm:px-4 text-xs sm:text-sm font-semibold text-[#E6A15C] hover:bg-[#E6A15C]/25 whitespace-nowrap cursor-pointer"
           >
-            <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+            <BookmarkPlus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>현재 믹스 저장</span>
           </button>
         </div>
@@ -180,8 +183,8 @@ export function SoundMixerSection({
       )}
 
       {/* Curated Scenes & Custom Presets */}
-      <div className="space-y-4">
-        <div className="fluid-card-grid gap-3">
+      <div className="space-y-3 sm:space-y-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
           {builtInPresets.map((preset) => {
             const isSelected = activePresetId === preset.id;
             return (
@@ -189,24 +192,24 @@ export function SoundMixerSection({
                 key={preset.id}
                 type="button"
                 onClick={() => onSelectPreset(preset)}
-                className={`btn-tactile group min-h-[68px] text-left rounded-2xl p-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E6A15C] ${
+                className={`btn-tactile group min-h-[58px] sm:min-h-[68px] text-left rounded-2xl p-3 sm:p-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E6A15C] ${
                   isSelected
                     ? 'starlight-glass-active'
                     : 'starlight-glass hover:border-[rgba(243,236,225,0.22)]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F3ECE1] group-hover:text-[#E6A15C] transition-colors truncate">
-                    <Sparkles className="h-3.5 w-3.5 text-[#E6A15C] shrink-0" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F3ECE1] group-hover:text-[#E6A15C] transition-colors truncate">
+                    <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#E6A15C] shrink-0" aria-hidden="true" />
                     <span className="truncate">{preset.name}</span>
                   </span>
                   {isSelected && (
-                    <span className="font-mono-num text-[11px] font-semibold text-[#E6A15C] whitespace-nowrap shrink-0">
+                    <span className="font-mono-num text-[10px] sm:text-[11px] font-semibold text-[#E6A15C] whitespace-nowrap shrink-0">
                       적용됨
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-[#A8A199] truncate">{preset.subtitle}</p>
+                <p className="mt-1 text-[11px] sm:text-xs text-[#A8A199] truncate">{preset.subtitle}</p>
               </button>
             );
           })}
@@ -264,7 +267,7 @@ export function SoundMixerSection({
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(243,236,225,0.1)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[rgba(243,236,225,0.1)] pb-2.5 sm:pb-3">
         <div
           role="tablist"
           aria-label="사운드 카테고리 필터"
@@ -277,7 +280,7 @@ export function SoundMixerSection({
               role="tab"
               aria-selected={categoryFilter === cat}
               onClick={() => setCategoryFilter(cat)}
-              className={`btn-tactile min-h-[48px] md:min-h-[44px] rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`btn-tactile min-h-[40px] sm:min-h-[44px] rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-[11.5px] sm:text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                 categoryFilter === cat
                   ? 'bg-[#E6A15C] text-[#0D1017] font-semibold'
                   : 'text-[#A8A199] hover:text-[#F3ECE1]'
@@ -288,13 +291,13 @@ export function SoundMixerSection({
           ))}
         </div>
 
-        <span className="text-xs text-[#A8A199]">
+        <span className="hidden sm:inline text-xs text-[#A8A199]">
           {filteredTracks.length}개 사운드 표시 중 · 더블클릭으로 팬 중앙 초기화
         </span>
       </div>
 
-      {/* 14-Channel Visual Card Grid (1 col <600px, 2 cols 600-1023px, 3 cols >=1024px) */}
-      <div className="fluid-card-grid gap-4">
+      {/* 14-Channel Visual Card Grid (Mobile: 2-Column Compact Grid, Tablet: 2 cols, Desktop: 3 cols) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
         {filteredTracks.map((track, idx) => (
           <motion.div
             key={track.id}

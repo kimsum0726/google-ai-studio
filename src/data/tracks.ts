@@ -4,10 +4,12 @@ import soundCampfireImg from '../assets/images/sound_campfire_crackle_1795420046
 import soundBrownImg from '../assets/images/sound_deep_brown_noise_1795420047705.jpg';
 import soundThunderImg from '../assets/images/sound_distant_thunder_1795420046482.jpg';
 import soundWindImg from '../assets/images/sound_forest_wind_1795420046430.jpg';
+import soundCafeImg from '../assets/images/sound_midnight_cafe_1796023944318.jpg';
 import soundStreamImg from '../assets/images/sound_mountain_stream_1795420045955.jpg';
 import soundCricketsImg from '../assets/images/sound_night_crickets_1795420046254.jpg';
 import soundTrainImg from '../assets/images/sound_night_train_1795420046031.jpg';
 import soundWavesImg from '../assets/images/sound_ocean_waves_1795420045788.jpg';
+import soundPencilImg from '../assets/images/sound_pencil_writing_1796023945235.jpg';
 import soundRainImg from '../assets/images/sound_rain_window_1795420046964.jpg';
 import soundLofiImg from '../assets/images/sound_starlight_rhodes_1795420046247.jpg';
 import soundClockImg from '../assets/images/sound_vintage_clock_1795420046447.jpg';
@@ -99,6 +101,7 @@ export const SOUND_TRACKS: SoundTrackDef[] = [
     description: '자정 무렵 조용한 카페의 따뜻한 온기와 잔잔한 찻잔 소리',
     defaultVolume: 0.45,
     defaultPan: 0.2,
+    image: soundCafeImg,
   },
   {
     id: 'train',
@@ -118,6 +121,7 @@ export const SOUND_TRACKS: SoundTrackDef[] = [
     description: '은은한 스탠드 불빛 아래 종이 위에 사각사각 적어 내려가는 소리',
     defaultVolume: 0.45,
     defaultPan: 0.35,
+    image: soundPencilImg,
   },
   {
     id: 'clock',

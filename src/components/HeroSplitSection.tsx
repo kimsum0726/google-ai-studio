@@ -42,9 +42,9 @@ export function HeroSplitSection({
       id="top"
       className="relative w-full overflow-x-clip border-b border-[rgba(243,236,225,0.08)] bg-[#080B12]"
     >
-      <div className="mx-auto max-w-[1600px] grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[540px] lg:min-h-[650px]">
+      <div className="mx-auto max-w-[1600px] grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px] lg:min-h-[650px]">
         {/* Left 55% (7 cols): Full-Bleed Cinematic Music Box + Campfire Visual */}
-        <div className="relative min-h-[320px] sm:min-h-[420px] lg:col-span-7 lg:min-h-[650px] overflow-hidden bg-[#0E131F]">
+        <div className="relative min-h-[210px] sm:min-h-[380px] lg:col-span-7 lg:min-h-[650px] overflow-hidden bg-[#0E131F]">
           <img
             src={HERO_SPLIT_IMAGE_PATH}
             alt="은하수 밤하늘과 따뜻한 벽난로 모닥불 곁에 놓인 빈티지 천체 오르골"
@@ -67,32 +67,32 @@ export function HeroSplitSection({
         </div>
 
         {/* Right 45% (5 cols): Editorial Brand Typography & Clean CTAs */}
-        <div className="relative z-10 flex flex-col justify-center px-6 py-12 sm:px-12 lg:col-span-5 lg:px-12 xl:px-16 bg-[#080B12]">
-          <div className="max-w-xl space-y-6">
-            <div className="space-y-3">
+        <div className="relative z-10 flex flex-col justify-center px-4 py-6 sm:px-10 sm:py-10 lg:col-span-5 lg:px-12 xl:px-16 bg-[#080B12]">
+          <div className="max-w-xl space-y-4 sm:space-y-6">
+            <div className="space-y-2 sm:space-y-3">
               <p className="text-xs sm:text-sm font-medium tracking-wide text-[#E6A15C]">
                 Nightly Sleep Edition
               </p>
 
               <h1
                 className="font-display font-bold tracking-tight text-[#F3ECE1] text-balance leading-[1.12]"
-                style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.5rem)' }}
+                style={{ fontSize: 'clamp(1.85rem, 3.8vw, 3.5rem)' }}
               >
                 Soundscape Studio <span className="text-[#E6A15C]/90 font-normal">|</span> Midnight
               </h1>
 
-              <p className="text-base sm:text-lg font-medium text-[#E9E0D2] leading-snug text-balance">
+              <p className="text-sm sm:text-lg font-medium text-[#E9E0D2] leading-snug text-balance">
                 오늘 밤, 가장 포근한 <span className="whitespace-nowrap">소리와 별빛</span>을 덮고 잠드세요
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#A8A199] text-balance">
+            <p className="hidden sm:block text-sm leading-relaxed text-[#A8A199] text-balance">
               <KoreanCopy text={greeting} />
             </p>
 
             {/* Live Moon Phase Astronomical Status */}
-            <div className="border-l-2 border-[#E6A15C]/65 pl-3.5 py-0.5 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium text-[#F6D593]">
+            <div className="border-l-2 border-[#E6A15C]/65 pl-3 sm:pl-3.5 py-0.5 space-y-1 sm:space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm font-medium text-[#F6D593]">
                 <span className="inline-flex items-center gap-2">
                   <MoonPhaseGlyph ageFrac={moonPhase.ageFrac} size={18} />
                   <span>
@@ -101,17 +101,17 @@ export function HeroSplitSection({
                 </span>
                 <LunarLiveBadge moonPhase={moonPhase} popoverAlign="left" />
               </div>
-              <p className="text-xs leading-relaxed text-[#C7BFA9] text-balance">
+              <p className="hidden sm:block text-xs leading-relaxed text-[#C7BFA9] text-balance">
                 <KoreanCopy text={moonPhase.message} />
               </p>
             </div>
 
             {/* Two Contrasting Editorial CTAs: Text Link + Capsule Primary Button */}
-            <div className="flex flex-wrap items-center gap-6 pt-2">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 sm:pt-2">
               <button
                 type="button"
                 onClick={onStartSound}
-                className="btn-tactile inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#E6A15C] px-7 py-3 text-sm font-semibold text-[#0D1017] shadow-[0_12px_32px_-8px_rgba(230,161,92,0.5)] hover:bg-[#f0b373] whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-tactile inline-flex min-h-[46px] sm:min-h-[48px] items-center gap-2.5 rounded-full bg-[#E6A15C] px-6 sm:px-7 py-2.5 sm:py-3 text-sm font-semibold text-[#0D1017] shadow-[0_12px_32px_-8px_rgba(230,161,92,0.5)] hover:bg-[#f0b373] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {isPlaying ? (
                   <>
@@ -129,7 +129,7 @@ export function HeroSplitSection({
               <button
                 type="button"
                 onClick={() => onScrollToSection('recommended-scenes')}
-                className="group inline-flex min-h-[48px] items-center gap-1.5 text-sm font-medium text-[#F3ECE1] underline underline-offset-8 decoration-[rgba(243,236,225,0.35)] hover:text-[#E6A15C] hover:decoration-[#E6A15C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="group inline-flex min-h-[46px] sm:min-h-[48px] items-center gap-1.5 text-sm font-medium text-[#F3ECE1] underline underline-offset-8 decoration-[rgba(243,236,225,0.35)] hover:text-[#E6A15C] hover:decoration-[#E6A15C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>더 알아보기</span>
                 <ArrowRight

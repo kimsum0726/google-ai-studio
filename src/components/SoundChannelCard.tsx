@@ -150,7 +150,7 @@ export function SoundChannelCard({
         onClick={() => onToggle(track.id)}
         aria-pressed={state.enabled}
         aria-label={`${track.name} ${state.enabled ? '끄기' : '켜기'}`}
-        className="relative aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E6A15C]"
+        className="relative h-24 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E6A15C]"
       >
         {track.image && !imgFailed ? (
           <img
@@ -205,39 +205,41 @@ export function SoundChannelCard({
 
         {/* Top-Right Power Indicator Button */}
         <div
-          className={`absolute top-3 right-3 inline-flex min-h-[32px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex min-h-[26px] sm:min-h-[32px] items-center gap-1 sm:gap-1.5 rounded-lg px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold transition-colors ${
             state.enabled
               ? 'bg-[#E6A15C] text-[#0D1017] shadow-[0_0_16px_rgba(230,161,92,0.55)]'
               : 'bg-[#0D1017]/82 text-[#D8D1C7] border border-[rgba(243,236,225,0.16)]'
           }`}
         >
-          <Power className="h-3 w-3" aria-hidden="true" />
+          <Power className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
           <span>{state.enabled ? '재생 중' : '켜기'}</span>
         </div>
 
         {/* Bottom Overlay Title & Unboxed Category Metadata */}
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <div className="flex items-center gap-1.5 text-[11px] text-[#D8D1C7]">
-            <span>{track.category}</span>
-            <span aria-hidden="true">·</span>
-            <span className="truncate">{track.subtitle}</span>
+        <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4">
+          <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#D8D1C7]">
+            <span className="truncate">{track.category}</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
+            <span className="hidden sm:inline truncate">{track.subtitle}</span>
           </div>
-          <h3 className="mt-0.5 font-display text-base font-semibold text-[#F3ECE1] truncate">
+          <h3 className="mt-0.5 font-display text-xs sm:text-base font-semibold text-[#F3ECE1] truncate">
             {track.name}
           </h3>
         </div>
       </button>
 
       {/* Card Body & Mixer Controls */}
-      <div className="flex flex-1 flex-col justify-between p-4 pt-3 space-y-3">
-        <p className="text-xs leading-relaxed text-[#A8A199] text-balance">
+      <div className="flex flex-1 flex-col justify-between p-2.5 pt-2 sm:p-4 sm:pt-3 space-y-2 sm:space-y-3">
+        <p className="hidden sm:block text-xs leading-relaxed text-[#A8A199] text-balance">
           <KoreanCopy text={track.description} />
         </p>
 
-        <div className="space-y-3.5 border-t border-[rgba(243,236,225,0.08)] pt-3">
+        <div className="space-y-2 sm:space-y-3.5 sm:border-t sm:border-[rgba(243,236,225,0.08)] sm:pt-3">
           {/* Volume Slider */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
+          <div className="space-y-0.5 sm:space-y-1">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs">
               <label htmlFor={`vol-${track.id}`} className="text-[#A8A199]">
                 볼륨
               </label>
@@ -250,8 +252,8 @@ export function SoundChannelCard({
               </span>
             </div>
 
-            <div className="relative flex min-h-[44px] md:min-h-[32px] items-center">
-              <div className="starlight-well pointer-events-none absolute inset-x-0 h-2 md:h-1.5 rounded-full overflow-hidden">
+            <div className="relative flex min-h-[36px] sm:min-h-[32px] items-center">
+              <div className="starlight-well pointer-events-none absolute inset-x-0 h-1.5 rounded-full overflow-hidden">
                 <div
                   className={`h-full transition-all duration-75 ${
                     state.enabled ? 'bg-[#E6A15C]' : 'bg-[#475569]'
@@ -273,17 +275,17 @@ export function SoundChannelCard({
           </div>
 
           {/* Stereo Panning & Auto-Drift */}
-          <div className="space-y-1.5">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <label htmlFor={`pan-${track.id}`} className="text-[#A8A199]">
+          <div className="space-y-0.5 sm:space-y-1.5">
+            <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs">
+              <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+                <label htmlFor={`pan-${track.id}`} className="hidden sm:inline text-[#A8A199]">
                   입체 위치
                 </label>
                 <button
                   type="button"
                   onClick={() => onPanChange(track.id, 0)}
                   title="중앙으로 초기화"
-                  className="font-mono-num inline-flex min-h-[48px] md:min-h-[28px] items-center px-1.5 text-[11px] font-medium text-[#F3ECE1] hover:text-[#E6A15C] transition-colors cursor-pointer"
+                  className="font-mono-num inline-flex min-h-[32px] sm:min-h-[28px] items-center px-1 sm:px-1.5 text-[10.5px] sm:text-[11px] font-medium text-[#F3ECE1] hover:text-[#E6A15C] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {formatPanLabel(displayedPan)}
                 </button>
@@ -293,18 +295,19 @@ export function SoundChannelCard({
                 type="button"
                 onClick={() => onToggleDrift(track.id)}
                 aria-pressed={state.autoDrift}
-                className={`btn-tactile inline-flex min-h-[48px] md:min-h-[34px] items-center justify-center gap-1.5 rounded-lg px-3 py-1 text-[11px] font-medium whitespace-nowrap cursor-pointer ${
+                className={`btn-tactile inline-flex min-h-[32px] sm:min-h-[34px] items-center justify-center gap-1 sm:gap-1.5 rounded-lg px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap cursor-pointer shrink-0 ${
                   state.autoDrift
                     ? 'bg-[#E6A15C]/20 text-[#E6A15C] border border-[#E6A15C]/45'
                     : 'text-[#A8A199] hover:text-[#F3ECE1] border border-[rgba(243,236,225,0.1)] bg-[#0D1017]/75'
                 }`}
               >
-                <MoveHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>공간 순환</span>
+                <MoveHorizontal className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <span className="sm:hidden">순환</span>
+                <span className="hidden sm:inline">공간 순환</span>
               </button>
             </div>
 
-            <div className="relative flex min-h-[44px] md:min-h-[28px] items-center gap-2">
+            <div className="relative flex min-h-[34px] sm:min-h-[28px] items-center gap-1.5 sm:gap-2">
               <span className="font-mono-num text-[10px] text-[#A8A199]">L</span>
               <div className="relative flex-1 flex items-center">
                 <span
