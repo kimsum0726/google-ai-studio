@@ -1,0 +1,6 @@
+{
+  "name": "Soundscape Studio — 나만의 BGM & 입체 음향 믹서",
+  "description": "빗소리, 카페 소음, 장작 타는 소리, 잔잔한 로파이 음악을 조합하고 좌우 입체 음향(Spatial Panning)과 타이머를 조절하는 나만의 웹 사운드 믹서 스튜디오입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

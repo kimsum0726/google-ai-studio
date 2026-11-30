@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundScape - 나만의 BGM & 입체 음향 믹서</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        darkbg: '#090d16',
+                        cardbg: 'rgba(30, 41, 59, 0.7)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #090d16;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Styling */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            transition: background 0.2s;
+        }
+
+        input[type=range]:hover::-webkit-slider-runnable-track {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #818cf8;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #a5b4fc;
+        }
+
+        /* Glowing background ambient lights */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Wave visualizer animation */
+        .sound-wave-bar {
+            animation: soundWave 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes soundWave {
+            0% { height: 15%; }
+            100% { height: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-brand-500 selection:text-white">
+
+    <!-- Ambient Glow background graphics -->
+    <div class="ambient-glow w-[500px] h-[500px] bg-indigo-900/30 -top-20 -left-20"></div>
+    <div class="ambient-glow w-[600px] h-[600px] bg-purple-900/20 top-[40%] -right-40"></div>
+    <div class="ambient-glow w-[500px] h-[500px] bg-blue-900/20 bottom-10 left-[20%]"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-4 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-purple-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-headphones text-white text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-indigo-300">SoundScape</span>
+                    <span class="block text-[10px] text-indigo-400 font-medium tracking-widest uppercase -mt-1">Spatial Mixer</span>
+                </div>
+            </a>
+
+            <!-- Quick Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#mixer" class="hover:text-indigo-400 transition-colors">사운드 믹서</a>
+                <a href="#features" class="hover:text-indigo-400 transition-colors">주요 기능</a>
+                <a href="#pricing" class="hover:text-indigo-400 transition-colors">요금제</a>
+            </nav>
+
+            <!-- CTA Header Action -->
+            <div class="flex items-center gap-3">
+                <button id="header-preset-btn" onclick="openPresetModal()" class="px-3.5 py-1.5 rounded-lg glass-card text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-800 transition flex items-center gap-2 border border-slate-700">
+                    <i class="fa-solid fa-bookmark text-indigo-400"></i>
+                    <span>프리셋 불러오기</span>
+                </button>
+                <a href="#mixer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-500 hover:from-brand-500 hover:to-indigo-400 text-white text-xs font-bold shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:-translate-y-0.5">
+                    믹서 바로가기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow z-10">
+
+        <!-- HERO SECTION -->
+        <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 px-4 max-w-7xl mx-auto text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-xs font-medium mb-6 animate-pulse-slow">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+                <span>Web Audio API 기반 3D 입체 음향 엔진 지원</span>
+            </div>
+
+            <!-- Title & Pitch -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+                나만의 공간을 채우는 <br class="hidden sm:inline">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">맞춤형 앰비언트 입체 음향</span>
+            </h1>
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                빗소리, 카페의 온기, 밤나무 장작 소리부터 로파이 비트까지.<br class="hidden sm:inline">
+                위치와 볼륨을 섬세하게 조절하여 오직 나만을 위한 몰입의 시간을 디자인하세요.
+            </p>
+
+            <!-- Master Control Bar Card (Hero Feature) -->
+            <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-8 rounded-3xl border border-slate-700/60 shadow-2xl shadow-indigo-950/50 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <!-- Master Play Button -->
+                    <div class="flex items-center gap-4 w-full sm:w-auto">
+                        <button id="master-play-btn" onclick="toggleMasterPlay()" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 hover:scale-105 active:scale-95 text-white flex items-center justify-center text-2xl shadow-xl shadow-brand-600/40 transition-all cursor-pointer">
+                            <i id="master-play-icon" class="fa-solid fa-play ml-1"></i>
+                        </button>
+                        <div class="text-left">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Master Sound</div>
+                            <div id="master-status-text" class="text-lg font-bold text-white">일시정지 중</div>
+                            <div class="flex items-center gap-1.5 mt-1 text-xs text-slate-400">
+                                <span id="active-tracks-count" class="text-indigo-300 font-semibold">0</span>개 사운드 활성화
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Visualizer Indicator -->
+                    <div id="visualizer-container" class="hidden sm:flex items-center gap-1 h-10 px-4 py-2 bg-slate-900/60 rounded-xl border border-slate-800">
+                        <div class="sound-wave-bar w-1 bg-indigo-500 rounded-full" style="animation-delay: 0.1s;"></div>
+                        <div class="sound-wave-bar w-1 bg-indigo-400 rounded-full" style="animation-delay: 0.3s;"></div>
+                        <div class="sound-wave-bar w-1 bg-purple-500 rounded-full" style="animation-delay: 0.2s;"></div>
+                        <div class="sound-wave-bar w-1 bg-purple-400 rounded-full" style="animation-delay: 0.4s;"></div>
+                        <div class="sound-wave-bar w-1 bg-pink-500 rounded-full" style="animation-delay: 0.15s;"></div>
+                        <div class="sound-wave-bar w-1 bg-brand-500 rounded-full" style="animation-delay: 0.35s;"></div>
+                    </div>
+
+                    <!-- Master Volume Controls & Timer -->
+                    <div class="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-slate-800 pt-4 sm:pt-0">
+                        <!-- Master Volume -->
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-volume-high text-slate-400 text-sm"></i>
+                            <input id="master-volume-slider" type="range" min="0" max="100" value="80" oninput="changeMasterVolume(this.value)" class="w-24 sm:w-28">
+                        </div>
+
+                        <!-- Timer Dropdown -->
+                        <div class="relative">
+                            <select id="timer-select" onchange="setTimer(this.value)" class="bg-slate-900/80 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none cursor-pointer">
+                                <option value="off">⏱️ 타이머 OFF</option>
+                                <option value="15">15분 후 정지</option>
+                                <option value="30">30분 후 정지</option>
+                                <option value="60">1시간 후 정지</option>
+                                <option value="120">2시간 후 정지</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer countdown badge -->
+                <div id="timer-badge" class="hidden mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-2 text-xs text-amber-400 font-medium">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>남은 시간: <span id="timer-countdown">00:00</span></span>
+                    <button onclick="cancelTimer()" class="text-slate-500 hover:text-slate-300 ml-2">취소</button>
+                </div>
+            </div>
+
+            <!-- Quick Presets Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <span class="text-xs text-slate-500 font-medium mr-1">추천 조합:</span>
+                <button onclick="applyPreset('rainy-cafe')" class="px-3 py-1.5 rounded-full glass-card hover:border-brand-500 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                    ☔ 비 오는 날의 카페
+                </button>
+                <button onclick="applyPreset('cozy-night')" class="px-3 py-1.5 rounded-full glass-card hover:border-brand-500 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                    🔥 한밤의 장작과 음악
+                </button>
+                <button onclick="applyPreset('deep-focus')" class="px-3 py-1.5 rounded-full glass-card hover:border-brand-500 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                    ⌨️ 초집중 도서관
+                </button>
+                <button onclick="applyPreset('nature-relax')" class="px-3 py-1.5 rounded-full glass-card hover:border-brand-500 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                    🌲 깊은 숲속의 휴식
+                </button>
+            </div>
+        </section>
+
+
+        <!-- BENTO GRID SECTION (FEATURE HIGHLIGHTS) -->
+        <section id="features" class="py-16 px-4 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2">FEATURES</h2>
+                <p class="text-3xl font-extrabold text-white">차원이 다른 소리 경험을 선사합니다</p>
+            </div>
+
+            <!-- Bento Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                
+                <!-- Bento Card 1: 3D Spatial Audio (Large 2 cols) -->
+                <div class="md:col-span-2 glass-panel p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-600/10 rounded-full blur-2xl group-hover:bg-indigo-600/20 transition-all"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-6 border border-indigo-500/30">
+                        <i class="fa-solid fa-arrows-left-right-to-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">3D 입체 음향 (Spatial Panning)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Web Audio API의 StereoPanner 기술로 각 소리의 위치를 헤드폰 공간 좌/우(Left/Right) 자유롭게 배치합니다. 오른쪽에는 따뜻한 장작 소리, 왼쪽에는 잔잔한 빗소리를 배치하여 실제 그 장소에 있는 공간감을 완성합니다.
+                    </p>
+                    <div class="flex items-center gap-3 p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-xs text-slate-300">
+                        <span class="text-indigo-400 font-bold">L</span>
+                        <div class="flex-1 h-1.5 bg-slate-700 rounded-full relative">
+                            <div class="absolute top-1/2 left-1/3 -translate-y-1/2 w-3.5 h-3.5 bg-indigo-400 rounded-full shadow-md shadow-indigo-500/50"></div>
+                        </div>
+                        <span class="text-indigo-400 font-bold">R</span>
+                    </div>
+                </div>
+
+                <!-- Bento Card 2: Custom Presets -->
+                <div class="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-6 border border-purple-500/30">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">나만의 프리셋 저장</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        내가 직접 커스텀한 소리 조합과 볼륨, 위치 세팅을 클릭 한 번으로 저장하고 언제든 다시 불러올 수 있습니다.
+                    </p>
+                </div>
+
+                <!-- Bento Card 3: Sleep Timer -->
+                <div class="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl mb-6 border border-pink-500/30">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">수면 & 집중 오프 타이머</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        수면 시나 작업 시간이 끝났을 때 소리가 자동으로 페이드아웃 되며 정지되는 타이머 기능이 내장되어 있습니다.
+                    </p>
+                </div>
+
+                <!-- Bento Card 4: Multi-Layer Sound Library (Wide 2 cols) -->
+                <div class="md:col-span-2 glass-panel p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-6 border border-blue-500/30">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">풍부한 고품질 음원 라이브러리</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        자연의 소리, 일상의 백색 소음, 감성적인 공간음, 앰비언트 피아노 및 Lo-Fi 비트까지 4가지 테마의 다채로운 레이어를 선사합니다.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-indigo-300">☔ 빗소리</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-indigo-300">🌊 파도 소리</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-indigo-300">☕ 카페 소음</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-indigo-300">🔥 장작 타는 소리</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-indigo-300">🎹 피아노</span>
+                    </div>
+                </div>
+
+                <!-- Bento Card 5: Zero Delay / Pure Web Audio -->
+                <div class="md:col-span-2 glass-panel p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-6 border border-emerald-500/30">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">끊김 없는 실시간 오디오 생성 Engine</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        웹 오디오 API 신세사이저 엔진으로 끊김이나 외부 스트리밍 끊김 걱정 없이 끊임없이 매끄러운 앰비언스 사운드를 생성합니다.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE SOUND MIXER CANVAS -->
+        <section id="mixer" class="py-16 px-4 max-w-7xl mx-auto scroll-mt-20">
+            <!-- Header & Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-1">INTERACTIVE CANVAS</h2>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">사운드 믹서 스튜디오</h3>
+                </div>
+
+                <!-- Filter Category Tabs -->
+                <div class="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-800">
+                    <button onclick="filterCategory('all')" class="cat-tab-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-brand-600 transition">전체 보기</button>
+                    <button onclick="filterCategory('nature')" class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">🌱 자연</button>
+                    <button onclick="filterCategory('daily')" class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">☕ 일상</button>
+                    <button onclick="filterCategory('atmosphere')" class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">🔥 감성</button>
+                    <button onclick="filterCategory('music')" class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">🎵 음악</button>
+                </div>
+            </div>
+
+            <!-- Sound Grid Cards Container -->
+            <div id="sound-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Javascript will dynamically inject the sound control cards here -->
+            </div>
+
+            <!-- Save Current Preset Bar -->
+            <div class="mt-10 glass-panel p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">현재 소리 조합을 저장하시겠습니까?</div>
+                        <div class="text-xs text-slate-400">설정한 볼륨과 위치 상태가 브라우저에 저장됩니다.</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <input id="preset-name-input" type="text" placeholder="프리셋 이름 (예: 집중 모드)" class="bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-500 w-full sm:w-48">
+                    <button onclick="saveCurrentMix()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition whitespace-nowrap">
+                        저장하기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PRICING / PLAN SECTION -->
+        <section id="pricing" class="py-20 px-4 max-w-7xl mx-auto border-t border-slate-800/60">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2">PLANS & PRICING</h2>
+                <h3 class="text-3xl font-extrabold text-white mb-4">나에게 딱 맞는 요금제 선택</h3>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">기본 기능은 영구 무료로 이용하실 수 있으며, 더 다채로운 고음질 소리 라이브러리와 무제한 저장 공간을 원하시면 Pro 플랜을 만나보세요.</p>
+
+                <!-- Billing Toggle Switch -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <span id="monthly-label" class="text-sm font-semibold text-white">월간 결제</span>
+                    <button id="billing-toggle" onclick="toggleBilling()" class="w-14 h-8 rounded-full bg-slate-800 p-1 relative border border-slate-700 transition-colors">
+                        <div id="toggle-dot" class="w-6 h-6 rounded-full bg-brand-500 shadow-md transition-transform transform translate-x-0"></div>
+                    </button>
+                    <span id="yearly-label" class="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
+                        연간 결제
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold px-2 py-0.5 rounded-full">20% 할인</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Pricing Bento Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Free Tier -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">FREE</div>
+                        <h4 class="text-xl font-bold text-white mb-4">기본 사용자</h4>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-4xl font-extrabold text-white">₩0</span>
+                            <span class="text-xs text-slate-400">/ 영구 무료</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> 기본 6가지 사운드 트랙</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> 3D 공간 좌우 패닝 기능</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> 기본 타이머 (최대 1시간)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> 커스텀 프리셋 최대 2개 저장</li>
+                        </ul>
+                    </div>
+                    <button onclick="alert('현재 무료 플랜을 기본으로 이용 중입니다!')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+                        현재 이용 중
+                    </button>
+                </div>
+
+                <!-- Pro Tier (Highlighted) -->
+                <div class="glass-panel p-8 rounded-3xl border-2 border-brand-500 relative flex flex-col justify-between shadow-2xl shadow-brand-500/20">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-indigo-500 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                        MOST POPULAR
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2">PRO</div>
+                        <h4 class="text-xl font-bold text-white mb-4">프로 몰입러</h4>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span id="pro-price" class="text-4xl font-extrabold text-white">₩4,900</span>
+                            <span id="pro-period" class="text-xs text-slate-400">/ 월</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-200 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> 전체 사운드 라이브러리 이용</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> HQ 고음질 신세사이저 엔진</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> 무제한 커스텀 프리셋 저장</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> 타이머 제한 없음 (최대 12시간)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> 고급 공간 리버브(울림) 옵션</li>
+                        </ul>
+                    </div>
+                    <button onclick="alert('PRO 플랜 시작 신청이 완료되었습니다!')" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-500 hover:from-brand-500 hover:to-indigo-400 text-white font-bold text-xs shadow-lg shadow-brand-600/30 transition">
+                        7일 무료 체험 시작
+                    </button>
+                </div>
+
+                <!-- Premium Team Tier -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-2">ULTIMATE</div>
+                        <h4 class="text-xl font-bold text-white mb-4">팀 &amp; 워크스페이스</h4>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span id="ultimate-price" class="text-4xl font-extrabold text-white">₩12,900</span>
+                            <span id="ultimate-period" class="text-xs text-slate-400">/ 월</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Pro 플랜의 모든 기능 포함</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> 팀원 간 공유 가능한 믹스 링크</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> 로컬 MP3 / FLAC 파일 커스텀 업로드</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> 우선 고객지원</li>
+                        </ul>
+                    </div>
+                    <button onclick="alert('문의가 접수되었습니다.')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+                        팀 요금제 문의하기
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="glass-panel border-t border-slate-800/80 py-8 px-4 mt-12 z-10 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-brand-600 flex items-center justify-center text-white text-xs">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+                <span class="font-bold text-slate-300">SoundScape Ambient Studio</span>
+            </div>
+            <div>
+                &copy; 2026 SoundScape. All rights reserved. Web Audio API Powered.
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-slate-300">이용약관</a>
+                <a href="#" class="hover:text-slate-300">개인정보처리방침</a>
+                <a href="#" class="hover:text-slate-300">도움말</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL: Saved Presets List -->
+    <div id="preset-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-md w-full p-6 rounded-3xl border border-slate-700 shadow-2xl relative">
+            <button onclick="closePresetModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-bookmark"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">저장된 프리셋 목록</h3>
+                    <p class="text-xs text-slate-400">저장했던 커스텀 사운드 조합을 선택하세요.</p>
+                </div>
+            </div>
+
+            <div id="saved-presets-list" class="space-y-2 max-h-60 overflow-y-auto my-4 pr-1">
+                <!-- Javascript will render saved presets or empty state -->
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-800 flex justify-end">
+                <button onclick="closePresetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-bold">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT: WEB AUDIO API & INTERACTIVE MIXER LOGIC -->
+    <script>
+        // --- 1. SOUND DATA DEFINITION ---
+        const SOUND_DATA = [
+            // Natural
+            { id: 'rain', name: '빗소리', category: 'nature', icon: 'fa-cloud-showers-heavy', type: 'rain', vol: 60, pan: -0.4 },
+            { id: 'ocean', name: '파도 소리', category: 'nature', icon: 'fa-water', type: 'ocean', vol: 50, pan: 0.5 },
+            { id: 'wind', name: '바람 소리', category: 'nature', icon: 'fa-wind', type: 'wind', vol: 30, pan: 0.0 },
+            // Daily
+            { id: 'cafe', name: '카페 소음', category: 'daily', icon: 'fa-mug-hot', type: 'cafe', vol: 40, pan: 0.3 },
+            { id: 'keyboard', name: '키보드 타자', category: 'daily', icon: 'fa-keyboard', type: 'keyboard', vol: 35, pan: -0.2 },
+            // Atmosphere
+            { id: 'fireplace', name: '장작 타는 소리', category: 'atmosphere', icon: 'fa-fire', type: 'fireplace', vol: 50, pan: 0.6 },
+            { id: 'vinyl', name: 'LP 판 회전음', category: 'atmosphere', icon: 'fa-compact-disc', type: 'vinyl', vol: 40, pan: -0.5 },
+            // Music
+            { id: 'piano', name: '잔잔한 피아노', category: 'music', icon: 'fa-music', type: 'piano', vol: 50, pan: 0.0 },
+            { id: 'lofi', name: 'Lo-Fi 앰비언트 비트', category: 'music', icon: 'fa-compact-disc', type: 'lofi', vol: 45, pan: -0.1 }
+        ];
+
+        // Default Recommended Presets
+        const PRESET_DEFINITIONS = {
+            'rainy-cafe': { name: '비 오는 날의 카페', tracks: { rain: { vol: 70, pan: -0.5 }, cafe: { vol: 50, pan: 0.4 }, lofi: { vol: 35, pan: 0.0 } } },
+            'cozy-night': { name: '한밤의 장작과 음악', tracks: { fireplace: { vol: 75, pan: 0.5 }, piano: { vol: 60, pan: -0.2 }, vinyl: { vol: 30, pan: -0.6 } } },
+            'deep-focus': { name: '초집중 도서관', tracks: { keyboard: { vol: 40, pan: -0.3 }, wind: { vol: 25, pan: 0.2 } } },
+            'nature-relax': { name: '깊은 숲속의 휴식', tracks: { rain: { vol: 45, pan: -0.4 }, ocean: { vol: 50, pan: 0.5 }, wind: { vol: 30, pan: 0.0 } } }
+        };
+
+        // State Tracking
+        let audioCtx = null;
+        let masterGainNode = null;
+        let isMasterPlaying = false;
+        let soundNodes = {}; // Holds gain, panner, and audio generator references per track
+        let soundStates = {}; // Holds { active: bool, vol: int(0-100), pan: float(-1 to 1), mute: bool, solo: bool }
+        let timerInterval = null;
+        let isYearlyBilling = false;
+
+
+        // --- 2. WEB AUDIO SYNTHESIZERS (NO EXTERNAL AUDIO FILES NEEDED) ---
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterGainNode = audioCtx.createGain();
+                masterGainNode.gain.value = 0.8; // default 80%
+                masterGainNode.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Helper to create noise buffer
+        function createNoiseBuffer(duration = 2) {
+            const bufferSize = audioCtx.sampleRate * duration;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            return buffer;
+        }
+
+        // Synthesize audio sound for given type
+        function createAudioGenerator(type, trackGainNode) {
+            if (!audioCtx) return null;
+
+            let sourceNode = null;
+            let stopFunc = () => {};
+
+            if (type === 'rain' || type === 'ocean' || type === 'wind' || type === 'fireplace' || type === 'vinyl' || type === 'cafe') {
+                // Buffer Noise based sounds
+                const noiseBuffer = createNoiseBuffer(3);
+                const noiseSource = audioCtx.createBufferSource();
+                noiseSource.buffer = noiseBuffer;
+                noiseSource.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+
+                if (type === 'rain') {
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 1200;
+                } else if (type === 'ocean') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 400;
+                    filter.Q.value = 1.0;
+                    // LFO for wave motion
+                    const lfo = audioCtx.createOscillator();
+                    lfo.frequency.value = 0.12; // 8 sec wave loop
+                    const lfoGain = audioCtx.createGain();
+                    lfoGain.gain.value = 300;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    lfo.start();
+                } else if (type === 'wind') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 300;
+                    filter.Q.value = 3.0;
+                    const lfo = audioCtx.createOscillator();
+                    lfo.frequency.value = 0.2;
+                    const lfoGain = audioCtx.createGain();
+                    lfoGain.gain.value = 200;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    lfo.start();
+                } else if (type === 'fireplace') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 800;
+                    filter.Q.value = 0.8;
+                } else if (type === 'vinyl') {
+                    filter.type = 'highpass';
+                    filter.frequency.value = 2000;
+                } else if (type === 'cafe') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 700;
+                    filter.Q.value = 0.5;
+                }
+
+                noiseSource.connect(filter);
+                filter.connect(trackGainNode);
+                noiseSource.start();
+
+                sourceNode = noiseSource;
+                stopFunc = () => { try { noiseSource.stop(); } catch(e){} };
+
+            } else if (type === 'piano' || type === 'lofi' || type === 'keyboard') {
+                // Musical / Tonal synth loops
+                let isPlayingLoop = true;
+                const chords = type === 'piano' 
+                    ? [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]] // C - Am - F - G
+                    : type === 'lofi'
+                    ? [[130.81, 164.81, 196.00, 246.94], [110.00, 130.81, 164.81, 196.00]]
+                    : [[800, 1200], [900, 1400]]; // Keyboard click simulation
+
+                let step = 0;
+
+                const playStep = () => {
+                    if (!isPlayingLoop || !audioCtx) return;
+
+                    if (type === 'piano' || type === 'lofi') {
+                        const chord = chords[step % chords.length];
+                        chord.forEach(freq => {
+                            const osc = audioCtx.createOscillator();
+                            const noteGain = audioCtx.createGain();
+
+                            osc.type = type === 'piano' ? 'sine' : 'triangle';
+                            osc.frequency.value = freq;
+
+                            const now = audioCtx.currentTime;
+                            noteGain.gain.setValueAtTime(0.001, now);
+                            noteGain.gain.linearRampToValueAtTime(0.12, now + 0.1);
+                            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+                            osc.connect(noteGain);
+                            noteGain.connect(trackGainNode);
+
+                            osc.start(now);
+                            osc.stop(now + 3.0);
+                        });
+                        step++;
+                        setTimeout(playStep, 3200);
+                    } else if (type === 'keyboard') {
+                        // Random typing clicks
+                        const osc = audioCtx.createOscillator();
+                        const noteGain = audioCtx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.value = 1200 + Math.random() * 800;
+
+                        const now = audioCtx.currentTime;
+                        noteGain.gain.setValueAtTime(0.08, now);
+                        noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+                        osc.connect(noteGain);
+                        noteGain.connect(trackGainNode);
+
+                        osc.start(now);
+                        osc.stop(now + 0.05);
+
+                        const nextInterval = 120 + Math.random() * 350;
+                        setTimeout(playStep, nextInterval);
+                    }
+                };
+
+                playStep();
+                stopFunc = () => { isPlayingLoop = false; };
+            }
+
+            return { stop: stopFunc };
+        }
+
+
+        // --- 3. UI RENDERING & CARDS CREATION ---
+        function renderSoundCards() {
+            const container = document.getElementById('sound-cards-grid');
+            container.innerHTML = '';
+
+            SOUND_DATA.forEach(sound => {
+                // Initialize default state if not existing
+                if (!soundStates[sound.id]) {
+                    soundStates[sound.id] = {
+                        active: false,
+                        vol: sound.vol,
+                        pan: sound.pan,
+                        mute: false,
+                        solo: false
+                    };
+                }
+
+                const state = soundStates[sound.id];
+                const card = document.createElement('div');
+                card.id = `card-${sound.id}`;
+                card.dataset.category = sound.category;
+                card.className = `glass-card p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 ${state.active ? 'border-brand-500/80 bg-slate-900/90 shadow-lg shadow-brand-500/10' : 'opacity-80'}`;
+
+                const panDisplay = state.pan < -0.1 ? `L ${Math.abs(Math.round(state.pan * 100))}%` : state.pan > 0.1 ? `R ${Math.round(state.pan * 100)}%` : '중앙 (C)';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Card Top Header -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div id="icon-bg-${sound.id}" class="w-10 h-10 rounded-xl ${state.active ? 'bg-brand-600 text-white shadow-md shadow-brand-600/40' : 'bg-slate-800 text-slate-400'} flex items-center justify-center text-lg transition-colors">
+                                    <i class="fa-solid ${sound.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">${sound.name}</h4>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">${sound.category}</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Power Toggle Button -->
+                            <button onclick="toggleSound('${sound.id}')" class="w-12 h-6 rounded-full ${state.active ? 'bg-brand-600' : 'bg-slate-800'} p-1 relative transition-colors focus:outline-none">
+                                <div class="w-4 h-4 rounded-full bg-white shadow-sm transform transition-transform ${state.active ? 'translate-x-6' : 'translate-x-0'}"></div>
+                            </button>
+                        </div>
+
+                        <!-- Volume Slider -->
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-400">볼륨</span>
+                                <span id="vol-txt-${sound.id}" class="font-semibold ${state.active ? 'text-indigo-300' : 'text-slate-500'}">${state.vol}%</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="${state.vol}" oninput="updateSoundVol('${sound.id}', this.value)" class="w-full">
+                        </div>
+
+                        <!-- 3D Stereo Panner Slider -->
+                        <div class="mb-2">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-400 flex items-center gap-1">
+                                    <i class="fa-solid fa-arrows-left-right text-[10px]"></i> 3D 위치 (Pan)
+                                </span>
+                                <span id="pan-txt-${sound.id}" class="font-semibold text-slate-400 text-[11px]">${panDisplay}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold text-slate-500">L</span>
+                                <input type="range" min="-100" max="100" value="${state.pan * 100}" oninput="updateSoundPan('${sound.id}', this.value)" class="w-full">
+                                <span class="text-[10px] font-bold text-slate-500">R</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mute & Solo Controls -->
+                    <div class="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-end gap-2 text-xs">
+                        <button onclick="toggleMute('${sound.id}')" id="mute-btn-${sound.id}" class="px-2.5 py-1 rounded-lg ${state.mute ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'} font-medium transition">
+                            Mute
+                        </button>
+                        <button onclick="toggleSolo('${sound.id}')" id="solo-btn-${sound.id}" class="px-2.5 py-1 rounded-lg ${state.solo ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'} font-medium transition">
+                            Solo
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            updateActiveTrackCount();
+        }
+
+
+        // --- 4. AUDIO CONTROL FUNCTIONS ---
+        function toggleMasterPlay() {
+            initAudioContext();
+            isMasterPlaying = !isMasterPlaying;
+
+            const btn = document.getElementById('master-play-btn');
+            const icon = document.getElementById('master-play-icon');
+            const statusTxt = document.getElementById('master-status-text');
+            const visualizer = document.getElementById('visualizer-container');
+
+            if (isMasterPlaying) {
+                icon.className = 'fa-solid fa-pause';
+                btn.className = 'w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-red-500 hover:scale-105 active:scale-95 text-white flex items-center justify-center text-2xl shadow-xl shadow-amber-500/30 transition-all cursor-pointer';
+                statusTxt.innerText = '재생 중';
+                visualizer.classList.remove('hidden');
+                visualizer.classList.add('flex');
+
+                // If no sound is active, auto activate rain sound as default
+                const hasActive = Object.values(soundStates).some(s => s.active);
+                if (!hasActive) {
+                    toggleSound('rain');
+                } else {
+                    // Start active sound generators
+                    SOUND_DATA.forEach(s => {
+                        if (soundStates[s.id].active) startSoundNode(s.id);
+                    });
+                }
+            } else {
+                icon.className = 'fa-solid fa-play ml-1';
+                btn.className = 'w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 hover:scale-105 active:scale-95 text-white flex items-center justify-center text-2xl shadow-xl shadow-brand-600/40 transition-all cursor-pointer';
+                statusTxt.innerText = '일시정지 중';
+                visualizer.classList.remove('flex');
+                visualizer.classList.add('hidden');
+
+                // Stop sound nodes
+                Object.keys(soundNodes).forEach(id => stopSoundNode(id));
+            }
+        }
+
+        function toggleSound(id) {
+            initAudioContext();
+            const state = soundStates[id];
+            state.active = !state.active;
+
+            if (state.active && isMasterPlaying) {
+                startSoundNode(id);
+            } else if (!state.active) {
+                stopSoundNode(id);
+            }
+
+            renderSoundCards();
+        }
+
+        function startSoundNode(id) {
+            if (soundNodes[id]) return; // already playing
+
+            const soundDef = SOUND_DATA.find(s => s.id === id);
+            const state = soundStates[id];
+
+            // Gain node for track
+            const trackGain = audioCtx.createGain();
+            
+            // Stereo Panner
+            let pannerNode = null;
+            if (audioCtx.createStereoPanner) {
+                pannerNode = audioCtx.createStereoPanner();
+                pannerNode.pan.value = state.pan;
+                trackGain.connect(pannerNode);
+                pannerNode.connect(masterGainNode);
+            } else {
+                trackGain.connect(masterGainNode);
+            }
+
+            // Calculate Effective Gain considering Mute & Solo logic
+            trackGain.gain.value = getEffectiveGain(id);
+
+            // Generate sound synthesis
+            const generator = createAudioGenerator(soundDef.type, trackGain);
+
+            soundNodes[id] = {
+                gain: trackGain,
+                panner: pannerNode,
+                generator: generator
+            };
+        }
+
+        function stopSoundNode(id) {
+            if (soundNodes[id]) {
+                if (soundNodes[id].generator) {
+                    soundNodes[id].generator.stop();
+                }
+                delete soundNodes[id];
+            }
+        }
+
+        function getEffectiveGain(id) {
+            const state = soundStates[id];
+            if (!state.active || state.mute) return 0;
+
+            // Check if any track has Solo turned on
+            const anySolo = Object.values(soundStates).some(s => s.solo);
+            if (anySolo && !state.solo) return 0;
+
+            return (state.vol / 100);
+        }
+
+        function updateAllGains() {
+            Object.keys(soundNodes).forEach(id => {
+                if (soundNodes[id] && soundNodes[id].gain) {
+                    soundNodes[id].gain.gain.value = getEffectiveGain(id);
+                }
+            });
+        }
+
+        function updateSoundVol(id, value) {
+            soundStates[id].vol = parseInt(value);
+            document.getElementById(`vol-txt-${id}`).innerText = `${value}%`;
+            if (soundNodes[id] && soundNodes[id].gain) {
+                soundNodes[id].gain.gain.value = getEffectiveGain(id);
+            }
+        }
+
+        function updateSoundPan(id, value) {
+            const panVal = parseInt(value) / 100;
+            soundStates[id].pan = panVal;
+            
+            const panDisplay = panVal < -0.1 ? `L ${Math.abs(parseInt(value))}%` : panVal > 0.1 ? `R ${parseInt(value)}%` : '중앙 (C)';
+            document.getElementById(`pan-txt-${id}`).innerText = panDisplay;
+
+            if (soundNodes[id] && soundNodes[id].panner) {
+                soundNodes[id].panner.pan.value = panVal;
+            }
+        }
+
+        function toggleMute(id) {
+            soundStates[id].mute = !soundStates[id].mute;
+            updateAllGains();
+            renderSoundCards();
+        }
+
+        function toggleSolo(id) {
+            soundStates[id].solo = !soundStates[id].solo;
+            updateAllGains();
+            renderSoundCards();
+        }
+
+        function changeMasterVolume(val) {
+            initAudioContext();
+            if (masterGainNode) {
+                masterGainNode.gain.value = parseInt(val) / 100;
+            }
+        }
+
+        function updateActiveTrackCount() {
+            const count = Object.values(soundStates).filter(s => s.active).length;
+            document.getElementById('active-tracks-count').innerText = count;
+        }
+
+
+        // --- 5. CATEGORY FILTERING ---
+        function filterCategory(cat) {
+            const buttons = document.querySelectorAll('.cat-tab-btn');
+            buttons.forEach(btn => {
+                btn.className = 'cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition';
+            });
+            event.target.className = 'cat-tab-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-brand-600 transition';
+
+            const cards = document.querySelectorAll('#sound-cards-grid > div');
+            cards.forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+
+        // --- 6. PRESETS & LOCAL STORAGE ---
+        function applyPreset(presetKey) {
+            const preset = PRESET_DEFINITIONS[presetKey];
+            if (!preset) return;
+
+            // Turn off all active
+            Object.keys(soundStates).forEach(id => {
+                soundStates[id].active = false;
+                stopSoundNode(id);
+            });
+
+            // Turn on preset tracks
+            Object.keys(preset.tracks).forEach(id => {
+                if (soundStates[id]) {
+                    soundStates[id].active = true;
+                    soundStates[id].vol = preset.tracks[id].vol;
+                    soundStates[id].pan = preset.tracks[id].pan;
+                    if (isMasterPlaying) startSoundNode(id);
+                }
+            });
+
+            if (!isMasterPlaying) {
+                toggleMasterPlay();
+            } else {
+                renderSoundCards();
+            }
+        }
+
+        function saveCurrentMix() {
+            const input = document.getElementById('preset-name-input');
+            const name = input.value.trim() || '내 커스텀 믹스';
+
+            const activeTracks = {};
+            Object.keys(soundStates).forEach(id => {
+                if (soundStates[id].active) {
+                    activeTracks[id] = {
+                        vol: soundStates[id].vol,
+                        pan: soundStates[id].pan
+                    };
+                }
+            });
+
+            if (Object.keys(activeTracks).length === 0) {
+                alert('활성화된 소리 트랙이 없습니다. 하나 이상의 소리를 켜주세요!');
+                return;
+            }
+
+            const customPresets = JSON.parse(localStorage.getItem('soundscape_presets') || '[]');
+            customPresets.push({
+                name: name,
+                tracks: activeTracks,
+                date: new Date().toLocaleDateString()
+            });
+
+            localStorage.setItem('soundscape_presets', JSON.stringify(customPresets));
+            input.value = '';
+            alert(`"${name}" 프리셋이 저장되었습니다!`);
+        }
+
+        function openPresetModal() {
+            const modal = document.getElementById('preset-modal');
+            const list = document.getElementById('saved-presets-list');
+            modal.classList.remove('hidden');
+
+            const customPresets = JSON.parse(localStorage.getItem('soundscape_presets') || '[]');
+            list.innerHTML = '';
+
+            if (customPresets.length === 0) {
+                list.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">저장된 커스텀 프리셋이 없습니다.</div>`;
+                return;
+            }
+
+            customPresets.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = 'p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex items-center justify-between';
+                item.innerHTML = `
+                    <div>
+                        <div class="text-xs font-bold text-white">${p.name}</div>
+                        <div class="text-[10px] text-slate-500">${p.date} · ${Object.keys(p.tracks).length}개 소리</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="loadCustomPreset(${idx})" class="px-2.5 py-1 bg-brand-600 text-white text-[11px] font-bold rounded-lg hover:bg-brand-500">
+                            적용
+                        </button>
+                        <button onclick="deleteCustomPreset(${idx})" class="text-slate-500 hover:text-red-400 text-xs px-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function closePresetModal() {
+            document.getElementById('preset-modal').classList.add('hidden');
+        }
+
+        function loadCustomPreset(idx) {
+            const customPresets = JSON.parse(localStorage.getItem('soundscape_presets') || '[]');
+            const preset = customPresets[idx];
+            if (!preset) return;
+
+            Object.keys(soundStates).forEach(id => {
+                soundStates[id].active = false;
+                stopSoundNode(id);
+            });
+
+            Object.keys(preset.tracks).forEach(id => {
+                if (soundStates[id]) {
+                    soundStates[id].active = true;
+                    soundStates[id].vol = preset.tracks[id].vol;
+                    soundStates[id].pan = preset.tracks[id].pan;
+                    if (isMasterPlaying) startSoundNode(id);
+                }
+            });
+
+            closePresetModal();
+            if (!isMasterPlaying) toggleMasterPlay();
+            else renderSoundCards();
+        }
+
+        function deleteCustomPreset(idx) {
+            let customPresets = JSON.parse(localStorage.getItem('soundscape_presets') || '[]');
+            customPresets.splice(idx, 1);
+            localStorage.setItem('soundscape_presets', JSON.stringify(customPresets));
+            openPresetModal();
+        }
+
+
+        // --- 7. TIMER FUNCTIONALITY ---
+        function setTimer(minutesVal) {
+            cancelTimer();
+            if (minutesVal === 'off') return;
+
+            let secondsLeft = parseInt(minutesVal) * 60;
+            const badge = document.getElementById('timer-badge');
+            const countdownEl = document.getElementById('timer-countdown');
+            badge.classList.remove('hidden');
+
+            const updateDisplay = () => {
+                const m = Math.floor(secondsLeft / 60);
+                const s = secondsLeft % 60;
+                countdownEl.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            };
+
+            updateDisplay();
+
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    cancelTimer();
+                    if (isMasterPlaying) toggleMasterPlay();
+                    alert('⏱️ 지정하신 타이머 시간이 종료되어 소리를 정지합니다.');
+                } else {
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+
+        function cancelTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            document.getElementById('timer-badge').classList.add('hidden');
+            document.getElementById('timer-select').value = 'off';
+        }
+
+
+        // --- 8. PRICING BILLING TOGGLE ---
+        function toggleBilling() {
+            isYearlyBilling = !isYearlyBilling;
+            const toggleDot = document.getElementById('toggle-dot');
+            const proPrice = document.getElementById('pro-price');
+            const proPeriod = document.getElementById('pro-period');
+            const ultPrice = document.getElementById('ultimate-price');
+            const ultPeriod = document.getElementById('ultimate-period');
+            const monthlyLabel = document.getElementById('monthly-label');
+            const yearlyLabel = document.getElementById('yearly-label');
+
+            if (isYearlyBilling) {
+                toggleDot.className = 'w-6 h-6 rounded-full bg-brand-500 shadow-md transition-transform transform translate-x-6';
+                proPrice.innerText = '₩3,900';
+                proPeriod.innerText = '/ 월 (연간 결제 시)';
+                ultPrice.innerText = '₩9,900';
+                ultPeriod.innerText = '/ 월 (연간 결제 시)';
+                monthlyLabel.className = 'text-sm font-semibold text-slate-400';
+                yearlyLabel.className = 'text-sm font-semibold text-white flex items-center gap-1.5';
+            } else {
+                toggleDot.className = 'w-6 h-6 rounded-full bg-brand-500 shadow-md transition-transform transform translate-x-0';
+                proPrice.innerText = '₩4,900';
+                proPeriod.innerText = '/ 월';
+                ultPrice.innerText = '₩12,900';
+                ultPeriod.innerText = '/ 월';
+                monthlyLabel.className = 'text-sm font-semibold text-white';
+                yearlyLabel.className = 'text-sm font-semibold text-slate-400 flex items-center gap-1.5';
+            }
+        }
+
+
+        // INITIALIZATION ON WINDOW LOAD
+        window.onload = function() {
+            renderSoundCards();
+        };
+    </script>
+</body>
+</html>
