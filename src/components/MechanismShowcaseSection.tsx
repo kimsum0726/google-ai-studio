@@ -174,10 +174,10 @@ export function MechanismShowcaseSection({
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    const defaultCamPos = new THREE.Vector3(2.95, 3.35, 5.85);
-    const defaultTarget = new THREE.Vector3(0, 0.05, 0);
+    const defaultCamPos = new THREE.Vector3(3.55, 3.75, 7.65);
+    const defaultTarget = new THREE.Vector3(0, -0.05, 0);
 
-    const camera = new THREE.PerspectiveCamera(39, width / height, 0.1, 60);
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -215,6 +215,7 @@ export function MechanismShowcaseSection({
       selectedIdRef.current,
       moonPhaseRef.current
     );
+    rig.root.position.y = -0.32;
     rigRef.current = rig;
     scene.add(rig.root);
 
@@ -574,7 +575,7 @@ export function MechanismShowcaseSection({
   return (
     <section
       id="musicbox-3d"
-      className="scroll-mt-16 md:scroll-mt-28 relative overflow-hidden border-b border-[rgba(243,236,225,0.06)] py-8 sm:py-14"
+      className="scroll-mt-[90px] relative overflow-hidden border-b border-[rgba(243,236,225,0.06)] py-8 sm:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-10">
         {/* Minimal Top Editorial Header */}
@@ -641,7 +642,7 @@ export function MechanismShowcaseSection({
         </div>
 
         {/* Full-Width Unobstructed 3D Horological Viewport */}
-        <div className="relative h-[360px] sm:h-[620px] lg:h-[710px] w-full">
+        <div className="relative h-[400px] min-h-[400px] sm:h-[620px] sm:min-h-[620px] lg:h-[710px] lg:min-h-[710px] w-full">
           <div
             ref={mountRef}
             className="h-full w-full cursor-grab active:cursor-grabbing touch-pan-y"

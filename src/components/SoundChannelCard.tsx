@@ -150,12 +150,15 @@ export function SoundChannelCard({
         onClick={() => onToggle(track.id)}
         aria-pressed={state.enabled}
         aria-label={`${track.name} ${state.enabled ? '끄기' : '켜기'}`}
-        className="relative h-24 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E6A15C]"
+        className="relative h-24 min-h-[96px] sm:h-auto sm:min-h-[160px] sm:aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E6A15C]"
       >
         {track.image && !imgFailed ? (
           <img
             src={track.image}
             alt={`${track.name} 분위기 배경 이미지`}
+            width={640}
+            height={480}
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className={`h-full w-full object-cover transition-transform duration-500 ${

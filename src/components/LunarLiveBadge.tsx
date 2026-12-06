@@ -119,7 +119,7 @@ export function LunarLiveBadge({
               </div>
             </div>
             <span className="text-[10px] font-medium text-[#96B8FF] whitespace-nowrap">
-              {moonPhase.source === 'farmsense' ? 'Farmsense Live' : '천문 연산 동기화'}
+              {moonPhase.source === 'usno' ? 'USNO Live' : '천문 연산 동기화'}
             </span>
           </div>
 

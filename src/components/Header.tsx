@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChevronRight,
   Headphones,
@@ -107,6 +108,7 @@ export function Header({
 
   return (
     <header
+      id="site-header"
       onMouseLeave={() => setHoveredMenu(null)}
       className="sticky top-0 z-40 border-b border-[rgba(243,236,225,0.1)] bg-[#0A0D14]/94 backdrop-blur-md"
     >
@@ -477,96 +479,99 @@ export function Header({
         </div>
       )}
 
-      {/* Mobile Slide-Over Drawer Menu (<768px) */}
-      {mobileDrawerOpen && (
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="모바일 빠른 섹션 이동 메뉴"
-          className="md:hidden fixed inset-0 z-50 flex justify-end"
-        >
-          {/* Dimmed Glass Backdrop */}
-          <button
-            type="button"
-            aria-label="메뉴 배경 닫기"
-            onClick={() => setMobileDrawerOpen(false)}
-            className="absolute inset-0 bg-[#05070D]/72 backdrop-blur-sm cursor-pointer"
-          />
+      {/* Mobile Slide-Over Drawer Menu (<768px) rendered in Portal so header backdrop-filter never clips fixed viewport positioning */}
+      {mobileDrawerOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="모바일 빠른 섹션 이동 메뉴"
+            className="md:hidden fixed inset-0 z-[70] flex justify-end"
+          >
+            {/* Dark Dimmed Backdrop Overlay */}
+            <button
+              type="button"
+              aria-label="메뉴 배경 닫기"
+              onClick={() => setMobileDrawerOpen(false)}
+              className="absolute inset-0 bg-[rgba(0,0,0,0.65)] backdrop-blur-xs cursor-pointer"
+            />
 
-          {/* Slide Drawer Panel */}
-          <aside className="relative z-10 flex h-full w-[min(82vw,320px)] flex-col justify-between border-l border-[rgba(243,236,225,0.14)] bg-[#0B0F1A]/94 backdrop-blur-xl shadow-2xl">
-            <div>
-              <div className="flex items-center justify-between border-b border-[rgba(243,236,225,0.1)] px-5 py-3.5">
-                <span className="font-display text-base font-bold tracking-[0.08em] text-[#F3ECE1]">
-                  SOUNDSCAPE
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileDrawerOpen(false)}
-                  aria-label="메뉴 닫기"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(243,236,225,0.14)] bg-[#131826] text-[#D8D1C7] hover:text-[#F3ECE1] cursor-pointer"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
+            {/* Opaque Deep Midnight-Navy Slide Drawer Panel */}
+            <aside className="relative z-10 flex h-full w-[min(82vw,320px)] flex-col justify-between border border-[rgba(244,239,230,0.14)] bg-[rgba(11,14,23,0.98)] backdrop-blur-xl shadow-2xl">
+              <div className="overflow-y-auto">
+                <div className="flex items-center justify-between border-b border-[rgba(244,239,230,0.12)] px-5 py-3.5">
+                  <span className="font-display text-base font-bold tracking-[0.08em] text-[#F3ECE1]">
+                    SOUNDSCAPE
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileDrawerOpen(false)}
+                    aria-label="메뉴 닫기"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(244,239,230,0.14)] bg-[#131826] text-[#D8D1C7] hover:text-[#F3ECE1] cursor-pointer"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <nav aria-label="모바일 섹션 목록" className="p-4 space-y-1.5">
+                  {GNB_ITEMS.map((item, idx) => {
+                    const isActive = activeSection === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleMenuClick(item.id)}
+                        className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#E6A15C]/20 border border-[#E6A15C]/60 text-[#E6A15C] font-semibold'
+                            : 'border border-transparent text-[#F3ECE1] hover:bg-[#141926]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2.5 text-sm">
+                          <span className="font-mono-num text-[11px] text-[#E6A15C]">
+                            0{idx + 1}
+                          </span>
+                          <span>{item.label}</span>
+                        </span>
+                        <ChevronRight
+                          className={`h-4 w-4 ${isActive ? 'text-[#E6A15C]' : 'text-[#A8A199]'}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    );
+                  })}
+                </nav>
               </div>
 
-              <nav aria-label="모바일 섹션 목록" className="p-4 space-y-1.5">
-                {GNB_ITEMS.map((item, idx) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleMenuClick(item.id)}
-                      className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#E6A15C]/18 border border-[#E6A15C]/55 text-[#E6A15C] font-semibold'
-                          : 'border border-transparent text-[#E6DFD3] hover:bg-[#141926]'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2.5 text-sm">
-                        <span className="font-mono-num text-[11px] text-[#E6A15C]/80">
-                          0{idx + 1}
-                        </span>
-                        <span>{item.label}</span>
-                      </span>
-                      <ChevronRight
-                        className={`h-4 w-4 ${isActive ? 'text-[#E6A15C]' : 'text-[#7D776F]'}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="border-t border-[rgba(243,236,225,0.1)] p-4 space-y-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleNightDimmer();
-                  setMobileDrawerOpen(false);
-                }}
-                aria-pressed={nightDimmer}
-                className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors cursor-pointer ${
-                  nightDimmer
-                    ? 'bg-[#E6A15C] text-[#0D1017]'
-                    : 'border border-[#E6A15C]/50 bg-[#E6A15C]/14 text-[#E6A15C] hover:bg-[#E6A15C]/22'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Moon className="h-4 w-4" aria-hidden="true" />
-                  <span>취침 딤머 모드</span>
-                </span>
-                <span className="font-mono-num text-xs">
-                  {nightDimmer ? 'ON' : 'OFF'}
-                </span>
-              </button>
-            </div>
-          </aside>
-        </div>
-      )}
+              <div className="border-t border-[rgba(244,239,230,0.12)] p-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onToggleNightDimmer();
+                    setMobileDrawerOpen(false);
+                  }}
+                  aria-pressed={nightDimmer}
+                  className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                    nightDimmer
+                      ? 'bg-[#E6A15C] text-[#0D1017]'
+                      : 'border border-[#E6A15C]/50 bg-[#E6A15C]/14 text-[#E6A15C] hover:bg-[#E6A15C]/22'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Moon className="h-4 w-4" aria-hidden="true" />
+                    <span>취침 딤머 모드</span>
+                  </span>
+                  <span className="font-mono-num text-xs">
+                    {nightDimmer ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+              </div>
+            </aside>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }

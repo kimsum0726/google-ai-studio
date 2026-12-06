@@ -543,7 +543,7 @@ export function SleepCareSection({
   const isMoonCenterShadowed = moonPhase.illuminationPct < 52;
 
   return (
-    <section id="sleep-care" className="scroll-mt-16 md:scroll-mt-28 py-10 sm:py-16 lg:py-24">
+    <section id="sleep-care" className="scroll-mt-[90px] py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-5 sm:space-y-10">
         <div className="space-y-1.5 sm:space-y-2 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-medium text-[#E6A15C]">

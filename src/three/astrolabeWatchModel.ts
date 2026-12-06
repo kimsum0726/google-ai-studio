@@ -428,7 +428,7 @@ function createZodiacReteTexture(maxAnisotropy: number): THREE.CanvasTexture {
     ctx.textBaseline = 'middle';
     ctx.fillText(ZODIAC_GLYPHS[i], 0, -8);
 
-    ctx.font = '600 12px "Outfit", sans-serif';
+    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
     ctx.fillText(names[i], 0, 18);
     ctx.restore();
   }

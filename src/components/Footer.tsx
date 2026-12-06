@@ -94,7 +94,7 @@ export function Footer({
         <div className="border-t border-[rgba(243,236,225,0.08)] pt-5 flex flex-col gap-1.5 text-[11px] text-[#7D776F] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Soundscape Studio. All nights reserved.</span>
           <span className="text-[#9E978D]">
-            Lunar Phase Data synced via Farmsense Astronomy API
+            Lunar Phase Data synced via USNO Astronomy API
           </span>
         </div>
       </div>

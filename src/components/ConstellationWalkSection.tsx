@@ -836,7 +836,7 @@ export function ConstellationWalkSection({
           }
 
           if (isLocked || isCompleted) {
-            ctx.font = '500 11px "Pretendard", "Plus Jakarta Sans", sans-serif';
+            ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
             ctx.fillStyle = isTargetNext
               ? '#E6A15C'
               : isLit
@@ -849,8 +849,8 @@ export function ConstellationWalkSection({
 
         ctx.font =
           isLocked || isCompleted
-            ? '600 12.5px "Outfit", "Pretendard", sans-serif'
-            : '500 11px "Pretendard", sans-serif';
+            ? '600 12.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+            : '500 11px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
         ctx.fillStyle =
           isCompleted || isLocked ? 'rgba(230, 161, 92, 0.95)' : 'rgba(243, 236, 225, 0.55)';
         ctx.textAlign = 'center';
@@ -905,7 +905,7 @@ export function ConstellationWalkSection({
         const delta = wrapDegDelta(dir.deg, curGaze.azimuth);
         if (Math.abs(delta) > 65) continue;
         const tx = cx + delta * compassPxPerDeg;
-        ctx.font = '600 10.5px "Pretendard", sans-serif';
+        ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
         ctx.fillStyle = '#E6A15C';
         ctx.textAlign = 'center';
         ctx.fillText(dir.label, tx, compassY + 18);
@@ -916,7 +916,7 @@ export function ConstellationWalkSection({
       const prevSign = CONSTELLATIONS_MAP[prevId];
       const nextSign = CONSTELLATIONS_MAP[nextId];
       ctx.save();
-      ctx.font = '500 11px "Pretendard", sans-serif';
+      ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
       ctx.fillStyle = 'rgba(230, 161, 92, 0.75)';
       ctx.textAlign = 'left';
       ctx.fillText(`← ${prevSign.name}`, 16, height - 18);
@@ -969,7 +969,7 @@ export function ConstellationWalkSection({
           ctx.beginPath();
           ctx.arc(st.x, st.y, 4, 0, Math.PI * 2);
           ctx.fill();
-          ctx.font = '600 13px "Pretendard", "Plus Jakarta Sans", sans-serif';
+          ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
           ctx.fillStyle = `rgba(243, 236, 225, ${alpha})`;
           ctx.textAlign = 'right';
           ctx.fillText(`✦ ${st.wishText}`, st.x - 16, st.y - 12);
@@ -1060,7 +1060,7 @@ export function ConstellationWalkSection({
   return (
     <section
       id="birthday-constellation"
-      className="scroll-mt-16 md:scroll-mt-28 py-10 sm:py-16 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
+      className="scroll-mt-[90px] py-10 sm:py-16 lg:py-24 border-b border-[rgba(243,236,225,0.06)]"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-5 sm:space-y-8">
         {/* Section Header */}
@@ -1187,7 +1187,7 @@ export function ConstellationWalkSection({
           id="starlight-walk"
           className="starlight-glass overflow-hidden rounded-2xl p-2 sm:p-3.5 space-y-2.5 sm:space-y-3 scroll-mt-20"
         >
-          <div className="relative h-[280px] sm:h-[440px] lg:h-[510px] w-full overflow-hidden rounded-xl border border-[rgba(243,236,225,0.12)] bg-[#070910]">
+          <div className="relative h-[280px] min-h-[280px] sm:h-[440px] sm:min-h-[440px] lg:h-[510px] lg:min-h-[510px] w-full overflow-hidden rounded-xl border border-[rgba(243,236,225,0.12)] bg-[#070910]">
             <canvas
               ref={canvasRef}
               onPointerDown={handlePointerDown}

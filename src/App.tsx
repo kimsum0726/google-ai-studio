@@ -134,6 +134,7 @@ export default function App() {
 
   const skyGazeRef = useRef<SkyGaze>(getConstellationGaze(initialConstellationId));
   const ambientGlowRef = useRef<HTMLDivElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
 
   const [timer, setTimer] = useState<TimerState>({
     mode: 'sleep',
@@ -207,6 +208,9 @@ export default function App() {
     });
     return () => {
       active = false;
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
       soundEngine.dispose();
     };
   }, []);
@@ -218,7 +222,11 @@ export default function App() {
     const updateActiveFromScroll = () => {
       rafId = 0;
       const isDesktop = window.innerWidth >= 768;
-      const activationLine = isDesktop ? 168 : 112;
+      const headerEl =
+        document.getElementById('site-header') ?? document.querySelector('header');
+      const headerHeight =
+        headerEl instanceof HTMLElement ? headerEl.offsetHeight : isDesktop ? 92 : 62;
+      const activationLine = headerHeight + 36;
 
       const nearBottom =
         window.innerHeight + window.scrollY >=
@@ -296,10 +304,26 @@ export default function App() {
 
   const handleScrollToSection = useCallback((sectionId: SectionId) => {
     setActiveSection(sectionId);
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
     }
+
+    scrollTimerRef.current = window.setTimeout(() => {
+      scrollTimerRef.current = null;
+      window.requestAnimationFrame(() => {
+        const targetSection = document.getElementById(sectionId);
+        if (!targetSection) return;
+        const headerEl =
+          document.getElementById('site-header') ?? document.querySelector('header');
+        const headerHeight =
+          headerEl instanceof HTMLElement ? headerEl.offsetHeight : 0;
+        const targetPosition = Math.max(
+          0,
+          targetSection.getBoundingClientRect().top + window.scrollY - headerHeight - 16
+        );
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      });
+    }, 50);
   }, []);
 
   const handleSelectConstellationId = useCallback((id: ConstellationId) => {

@@ -17,7 +17,7 @@ export interface MoonPhaseInfo {
   phaseKo: string;
   phaseEn: string;
   message: string;
-  source: 'farmsense' | 'astronomical-fallback';
+  source: 'usno' | 'astronomical-fallback';
 }
 
 const SYNODIC_MONTH_DAYS = 29.53058867;
@@ -120,65 +120,98 @@ export function calculateLocalMoonPhase(date: Date = new Date()): MoonPhaseInfo 
   };
 }
 
-interface FarmsenseEntry {
-  Phase?: string;
-  Illumination?: number | string;
-  Age?: number | string;
+interface UsnoPhaseEntry {
+  phase?: string;
+  year?: number;
+  month?: number;
+  day?: number;
+  time?: string;
+}
+
+interface UsnoMoonResponse {
+  phasedata?: UsnoPhaseEntry[];
+}
+
+function getPhaseAnchorFraction(phaseName?: string): number | null {
+  if (!phaseName) return null;
+  const p = phaseName.toLowerCase();
+  if (p.includes('new')) return 0.0;
+  if (p.includes('first')) return 0.25;
+  if (p.includes('full')) return 0.5;
+  if (p.includes('last') || p.includes('third')) return 0.75;
+  return null;
+}
+
+function formatUtcDateParam(d: Date): string {
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
 }
 
 /**
- * Fetches tonight's live Moon Phase from api.farmsense.net (no API key required)
- * and automatically falls back to the local 29.53-day synodic formula if offline or blocked by CORS.
+ * Fetches tonight's live Moon Phase from the USNO Astronomical Applications API
+ * (no API key required) and silently falls back to the local 29.53-day synodic
+ * formula if offline or blocked in a sandboxed environment.
  */
 export async function fetchTodayMoonPhase(): Promise<MoonPhaseInfo> {
-  const local = calculateLocalMoonPhase(new Date());
-  const timestamp = Math.floor(Date.now() / 1000);
+  const now = new Date();
+  const local = calculateLocalMoonPhase(now);
+  const dateStr = formatUtcDateParam(now);
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 3800);
+  const timeoutId = window.setTimeout(() => controller.abort(), 3500);
 
   try {
     const res = await fetch(
-      `https://api.farmsense.net/v1/moonphases/?d=${timestamp}`,
+      `https://aa.usno.navy.mil/api/moon/phases/date?date=${dateStr}&nump=1`,
       { signal: controller.signal }
     );
     window.clearTimeout(timeoutId);
 
     if (!res.ok) return local;
-    const data = (await res.json()) as FarmsenseEntry[] | FarmsenseEntry;
-    const entry = Array.isArray(data) ? data[0] : data;
-    if (!entry) return local;
-
-    const rawIllum = Number(entry.Illumination);
-    const illumination = Number.isFinite(rawIllum)
-      ? clamp01(rawIllum > 1 ? rawIllum / 100 : rawIllum)
-      : local.illumination;
-
-    const rawAge = Number(entry.Age);
-    let ageFrac = local.ageFrac;
-    if (Number.isFinite(rawAge) && rawAge >= 0 && rawAge <= 30) {
-      ageFrac = clamp01(rawAge / SYNODIC_MONTH_DAYS);
-    } else if (typeof entry.Phase === 'string') {
-      const pLower = entry.Phase.toLowerCase();
-      const halfAngle = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * illumination))) / (Math.PI * 2);
-      ageFrac = pLower.includes('waning') || pLower.includes('last') || pLower.includes('third')
-        ? 1 - halfAngle
-        : halfAngle;
+    const data = (await res.json()) as UsnoMoonResponse;
+    const entry = Array.isArray(data?.phasedata) ? data.phasedata[0] : undefined;
+    const anchorFrac = getPhaseAnchorFraction(entry?.phase);
+    if (
+      !entry ||
+      anchorFrac === null ||
+      typeof entry.year !== 'number' ||
+      typeof entry.month !== 'number' ||
+      typeof entry.day !== 'number'
+    ) {
+      return local;
     }
 
+    const [hhRaw, mmRaw] = (entry.time ?? '00:00').split(':');
+    const hh = Number(hhRaw) || 0;
+    const mm = Number(mmRaw) || 0;
+    const targetUtcMs = Date.UTC(entry.year, entry.month - 1, entry.day, hh, mm);
+    const dtDays = (targetUtcMs - now.getTime()) / 86400000;
+
+    if (!Number.isFinite(dtDays) || Math.abs(dtDays) > 12) {
+      return local;
+    }
+
+    const ageFrac = (((anchorFrac - dtDays / SYNODIC_MONTH_DAYS) % 1) + 1) % 1;
+    const ageDays = ageFrac * SYNODIC_MONTH_DAYS;
+    const illumination = clamp01((1 - Math.cos(ageFrac * Math.PI * 2)) * 0.5);
     const illuminationPct = Math.round(illumination * 100);
     const illuminationPctDecimal = (illumination * 100).toFixed(1);
-    const daysUntilFullMoon = computeDaysUntilFullMoon(ageFrac);
+    const daysUntilFullMoon =
+      anchorFrac === 0.5 && dtDays >= 0
+        ? Number(dtDays.toFixed(1))
+        : computeDaysUntilFullMoon(ageFrac);
     const meta = classifyKoreanMoon(ageFrac, illumination);
 
     return {
       ageFrac,
-      ageDays: ageFrac * SYNODIC_MONTH_DAYS,
+      ageDays,
       illumination,
       illuminationPct,
       illuminationPctDecimal,
       daysUntilFullMoon,
       ...meta,
-      source: 'farmsense',
+      source: 'usno',
     };
   } catch {
     window.clearTimeout(timeoutId);
