@@ -26,6 +26,7 @@ export class SoundEngine {
   private currentMix: MixStateMap | null = null;
   private currentMasterVolume = 0.8;
   private isPlaying = false;
+  private fadeInEndTime = 0;
 
   private driftRafId: number | null = null;
   private driftStartTime = performance.now();
@@ -121,18 +122,34 @@ export class SoundEngine {
   }
 
   public async setPlaying(play: boolean, mix: MixStateMap, masterVolume: number) {
+    const wasPlaying = this.isPlaying;
     this.currentMix = mix;
     this.currentMasterVolume = masterVolume;
     this.isPlaying = play;
 
     if (play) {
       this.initContext();
-      if (this.ctx && this.ctx.state === 'suspended') {
-        await this.ctx.resume();
+      const resumePromise =
+        this.ctx && this.ctx.state === 'suspended' ? this.ctx.resume() : null;
+      if (resumePromise) {
+        await resumePromise;
       }
+
+      if (this.ctx && this.masterGain && !wasPlaying) {
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(0.0001, now);
+        this.masterGain.gain.linearRampToValueAtTime(
+          Math.max(0.0001, masterVolume),
+          now + 1.2
+        );
+        this.fadeInEndTime = now + 1.2;
+      }
+
       this.syncMix(mix, masterVolume);
       this.startDriftLoop();
     } else if (this.ctx && this.masterGain) {
+      this.fadeInEndTime = 0;
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setTargetAtTime(0, now, 0.08);
@@ -147,12 +164,19 @@ export class SoundEngine {
     if (!this.ctx || !this.masterGain) return;
 
     const now = this.ctx.currentTime;
-    this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setTargetAtTime(
-      this.isPlaying ? masterVolume : 0,
-      now,
-      0.06
-    );
+    if (!this.isPlaying) {
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setTargetAtTime(0, now, 0.06);
+    } else if (now >= this.fadeInEndTime) {
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setTargetAtTime(masterVolume, now, 0.06);
+    } else {
+      // Preserve active 1.2s fade-in envelope while allowing live volume updates
+      this.masterGain.gain.linearRampToValueAtTime(
+        Math.max(0.0001, masterVolume),
+        this.fadeInEndTime
+      );
+    }
 
     (Object.keys(mix) as SoundId[]).forEach((id) => {
       const trackState = mix[id];
@@ -161,8 +185,8 @@ export class SoundEngine {
       if (trackState.enabled && this.isPlaying) {
         if (!existing) {
           const nodes = this.createTrackGenerator(id);
-          nodes.gainNode.gain.setValueAtTime(0, now);
-          nodes.gainNode.gain.setTargetAtTime(trackState.volume, now, 0.12);
+          nodes.gainNode.gain.setValueAtTime(0.0001, now);
+          nodes.gainNode.gain.setTargetAtTime(trackState.volume, now, 0.16);
           nodes.pannerNode.pan.setValueAtTime(trackState.pan, now);
           this.tracks.set(id, nodes);
         } else {

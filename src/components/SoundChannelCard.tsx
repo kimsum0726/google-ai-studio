@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MoveHorizontal, Power, Volume2 } from 'lucide-react';
 import { SoundId, SoundTrackDef, TrackMixState } from '../types/audio';
+import { EqualizerWave } from './EqualizerWave';
 import { KoreanCopy } from './KoreanCopy';
 
 interface SoundChannelCardProps {
@@ -206,15 +207,19 @@ export function SoundChannelCard({
           className="absolute inset-0 bg-gradient-to-t from-[#10131C] via-[#10131C]/42 to-transparent"
         />
 
-        {/* Top-Right Power Indicator Button */}
+        {/* Top-Right Power & Live Wave Indicator Button */}
         <div
-          className={`absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex min-h-[26px] sm:min-h-[32px] items-center gap-1 sm:gap-1.5 rounded-lg px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold transition-colors ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex min-h-[26px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold transition-colors ${
             state.enabled
-              ? 'bg-[#E6A15C] text-[#0D1017] shadow-[0_0_16px_rgba(230,161,92,0.55)]'
+              ? 'bg-[#E6A15C] text-[#0D1017] shadow-[0_0_18px_rgba(230,161,92,0.62)]'
               : 'bg-[#0D1017]/82 text-[#D8D1C7] border border-[rgba(243,236,225,0.16)]'
           }`}
         >
-          <Power className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+          {state.enabled ? (
+            <EqualizerWave active={isActivelySounding} tone="dark" size="sm" />
+          ) : (
+            <Power className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+          )}
           <span>{state.enabled ? '재생 중' : '켜기'}</span>
         </div>
 

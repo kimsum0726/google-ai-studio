@@ -777,6 +777,7 @@ export default function App() {
             birthDay={birthDay}
             onChangeBirthday={handleChangeBirthday}
             onSelectPresetById={handleSelectPresetById}
+            onScrollToSection={handleScrollToSection}
           />
 
           <SleepCareSection

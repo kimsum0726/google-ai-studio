@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import {
+  ArrowUpRight,
   CalendarHeart,
   Check,
   ChevronLeft,
@@ -32,6 +33,7 @@ import {
   getNeighborConstellationIds,
   SkyGaze,
 } from '../data/constellations';
+import { SectionId } from '../types/navigation';
 import { KoreanCopy } from './KoreanCopy';
 
 const STORAGE_ATLAS_KEY = 'soundscape_birthday_atlas_v1';
@@ -126,6 +128,7 @@ interface ConstellationWalkSectionProps {
   birthDay: number;
   onChangeBirthday: (month: number, day: number) => void;
   onSelectPresetById: (presetId: string) => void;
+  onScrollToSection: (sectionId: SectionId) => void;
 }
 
 export function ConstellationWalkSection({
@@ -136,6 +139,7 @@ export function ConstellationWalkSection({
   birthDay,
   onChangeBirthday,
   onSelectPresetById,
+  onScrollToSection,
 }: ConstellationWalkSectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -333,6 +337,7 @@ export function ConstellationWalkSection({
 
   const handleFindMyBirthday = () => {
     const id = findBirthdayConstellationId(birthMonth, birthDay);
+    onChangeBirthday(birthMonth, birthDay);
     glideToConstellationId(id);
   };
 
@@ -1078,16 +1083,11 @@ export function ConstellationWalkSection({
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
               내 생일 별자리를 찾아 밤하늘을 이어 보세요
             </h2>
-            <p className="text-xs sm:text-base text-[#A8A199] leading-relaxed text-balance">
-              <span className="sm:hidden">생일을 고르거나 별을 이어 나만의 별똥별 소원을 띄워 보세요.</span>
-              <span className="hidden sm:inline">
-                태어난 월·일을 선택하거나 아래{' '}
-                <span className="whitespace-nowrap">12궁 별자리</span>를 누르면 해당 별자리로 정확히 이동합니다.
-                <br className="desktop-br" />
-                {' '}별을 이을 때마다 잔잔한{' '}
-                <span className="whitespace-nowrap">오르골 음</span>이 흐르고, 완성 후에는 나만의{' '}
-                <span className="whitespace-nowrap">별똥별 소원</span>을 띄울 수 있습니다.
-              </span>
+            <p className="max-w-[660px] break-keep text-[13px] sm:text-base leading-[1.75] text-[#A8A199]">
+              <KoreanCopy
+                preserveParagraph
+                text="태어난 월·일을 선택하거나 아래 12궁 별자리를 누르면 밤하늘의 해당 별자리로 부드럽게 이동합니다. 반짝이는 별을 하나씩 이을 때마다 잔잔한 오르골 선율이 흐르고, 별자리를 모두 완성하면 밤하늘 위로 나만의 별똥별 소원을 띄워 보낼 수 있습니다."
+              />
             </p>
           </div>
 
@@ -1179,6 +1179,29 @@ export function ConstellationWalkSection({
                 </button>
               );
             })}
+          </div>
+
+          <div className="flex flex-col gap-2 border-t border-[rgba(243,236,225,0.08)] pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="flex items-center gap-2 text-[11.5px] sm:text-xs text-[#A8A199] break-keep leading-relaxed">
+              <span
+                aria-hidden="true"
+                className="animate-live-gold h-2 w-2 rounded-full bg-[#E6A15C] shrink-0"
+              />
+              <span>
+                <KoreanCopy
+                  preserveParagraph
+                  text="선택한 별자리가 3D 천문 아스트롤라베의 황도 12궁 궤도에도 실시간으로 반영됩니다"
+                />
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => onScrollToSection('musicbox-3d')}
+              className="btn-tactile inline-flex min-h-[38px] items-center gap-1 self-start sm:self-auto rounded-lg border border-[#E6A15C]/45 bg-[#E6A15C]/12 px-3 py-1.5 text-[11.5px] font-semibold text-[#E6A15C] hover:bg-[#E6A15C]/22 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>3D 아스트롤라베 바로 확인하기</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
 

@@ -9,6 +9,7 @@ import {
 import { soundEngine } from '../audio/SoundEngine';
 import { TimerMode, TimerState } from '../types/audio';
 import { SectionId } from '../types/navigation';
+import { EqualizerWave } from './EqualizerWave';
 
 interface FloatingStudioBarProps {
   activeSection: SectionId;
@@ -97,7 +98,13 @@ export function FloatingStudioBar({
         aria-label="PC·태블릿 사운드 스튜디오 컨트롤 바"
         className="hidden md:block fixed right-5 bottom-5 z-40 max-w-[calc(100vw-2.5rem)] pointer-events-none"
       >
-        <div className="starlight-glass pointer-events-auto flex items-center gap-3.5 rounded-2xl px-4 py-2.5 shadow-2xl">
+        <div
+          className={`pointer-events-auto flex items-center gap-3.5 rounded-2xl px-4 py-2.5 shadow-2xl transition-all duration-300 ${
+            isPlaying
+              ? 'starlight-glass-active'
+              : 'starlight-glass'
+          }`}
+        >
           {/* Play / Pause + Preset Info */}
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative flex h-12 w-12 items-center justify-center shrink-0">
@@ -124,15 +131,14 @@ export function FloatingStudioBar({
               </button>
             </div>
 
-            <div className="min-w-0 max-w-[160px]">
+            <div className="min-w-0 max-w-[180px]">
               <div className="truncate text-xs font-semibold text-[#F3ECE1]">
                 {activePresetName ?? '나만의 사운드 믹스'}
               </div>
-              <div className="text-[11px] text-[#A8A199] truncate">
-                {isPlaying ? '재생 중' : '일시정지'}
-                <span className="mx-1.5" aria-hidden="true">
-                  ·
-                </span>
+              <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#A8A199] truncate">
+                <EqualizerWave active={isPlaying && activeCount > 0} tone="gold" size="sm" />
+                <span>{isPlaying ? '재생 중' : '일시정지'}</span>
+                <span aria-hidden="true">·</span>
                 <span className="font-mono-num text-[#E6A15C]">{activeCount}채널</span>
               </div>
             </div>
@@ -219,7 +225,11 @@ export function FloatingStudioBar({
       {/* Mobile (<768px): Compact Single-Row Mini Player Bar (Section jump handled by Top-Right Hamburger Drawer) */}
       <aside
         aria-label="모바일 전용 하단 미니 플레이어 바"
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(243,236,225,0.14)] bg-[#0A0D14]/96 backdrop-blur-md shadow-[0_-12px_32px_rgba(3,5,12,0.75)] pb-[env(safe-area-inset-bottom)]"
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 border-t bg-[#0A0D14]/96 backdrop-blur-md pb-[env(safe-area-inset-bottom)] transition-colors duration-300 ${
+          isPlaying
+            ? 'border-[#E6A15C]/55 shadow-[0_-10px_32px_rgba(230,161,92,0.18)]'
+            : 'border-[rgba(243,236,225,0.14)] shadow-[0_-12px_32px_rgba(3,5,12,0.75)]'
+        }`}
       >
         <div className="flex items-center justify-between gap-2.5 px-3 py-1.5">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -251,11 +261,13 @@ export function FloatingStudioBar({
               <div className="truncate text-xs font-semibold text-[#F3ECE1]">
                 {activePresetName ?? '나만의 사운드 믹스'}
               </div>
-              <div className="text-[11px] text-[#A8A199] truncate">
-                {isPlaying ? '재생 중' : '일시정지'} ·{' '}
+              <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#A8A199] truncate">
+                <EqualizerWave active={isPlaying && activeCount > 0} tone="gold" size="sm" />
+                <span>{isPlaying ? '재생 중' : '일시정지'}</span>
+                <span aria-hidden="true">·</span>
                 <span className="font-mono-num text-[#E6A15C]">{activeCount}채널</span>
                 {timer.isRunning && (
-                  <span className="font-mono-num ml-1.5 text-[#D8D1C7]">
+                  <span className="font-mono-num ml-0.5 text-[#D8D1C7]">
                     ({formatClock(timer.remainingSeconds)})
                   </span>
                 )}

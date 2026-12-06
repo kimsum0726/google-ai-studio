@@ -6,7 +6,9 @@ const PROTECTED_PHRASES = [
   '은하수 밤기차',
   '수면 사운드 조합',
   '사운드 라이브러리',
+  '3D 천문 아스트롤라베',
   '3D 아스트롤라베',
+  '황도 12궁 궤도',
   '12궁 별자리',
   '별똥별 소원',
   '4-7-8 달빛 호흡',
@@ -49,14 +51,19 @@ function renderProtectedPhrases(sentence: string) {
 
 interface KoreanCopyProps {
   text: string;
+  preserveParagraph?: boolean;
 }
 
 /**
  * Renders Korean sentences with:
  * 1) Protected compound nouns/phrases wrapped in `whitespace-nowrap`
- * 2) Clean sentence breaks (`<br className="desktop-br" />`) after periods on >=600px screens
+ * 2) Optional sentence breaks (`<br className="desktop-br" />`) after periods on >=600px screens
  */
-export function KoreanCopy({ text }: KoreanCopyProps) {
+export function KoreanCopy({ text, preserveParagraph = false }: KoreanCopyProps) {
+  if (preserveParagraph) {
+    return <>{renderProtectedPhrases(text)}</>;
+  }
+
   const sentences = text.split(/(?<=\.)\s+/).filter(Boolean);
 
   return (

@@ -101,12 +101,12 @@
 }
 
 .starlight-glass-active {
-  background: linear-gradient(180deg, rgba(30, 32, 46, 0.9) 0%, rgba(22, 24, 36, 0.88) 100%);
-  border: 1px solid rgba(230, 161, 92, 0.58);
+  background: linear-gradient(180deg, rgba(32, 34, 50, 0.92) 0%, rgba(22, 24, 36, 0.9) 100%);
+  border: 1px solid rgba(230, 161, 92, 0.68);
   box-shadow:
-    inset 0 1px 0 rgba(230, 161, 92, 0.22),
-    0 0 30px -8px rgba(230, 161, 92, 0.28),
-    0 16px 36px -14px rgba(4, 6, 12, 0.75);
+    inset 0 1px 0 rgba(246, 213, 147, 0.24),
+    0 0 34px -6px rgba(230, 161, 92, 0.36),
+    0 16px 36px -14px rgba(4, 6, 12, 0.78);
 }
 
 /* Solid opaque surface for WebGL overlays (never use backdrop-filter over WebGL) */
@@ -295,6 +295,15 @@ input[type="range"].pan-slider::-moz-range-thumb {
   }
 }
 
+@keyframes eq-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .animate-rain-drop {
   animation: gentle-rain-fall 1.75s linear infinite;
 }
@@ -309,6 +318,11 @@ input[type="range"].pan-slider::-moz-range-thumb {
 
 .animate-live-gold {
   animation: live-gold-breathe 2.6s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  animation: eq-wave-bar 0.85s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
