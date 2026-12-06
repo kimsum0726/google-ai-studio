@@ -67,8 +67,8 @@ export function HeroSplitSection({
         </div>
 
         {/* Right 45% (5 cols): Editorial Brand Typography & Clean CTAs */}
-        <div className="relative z-10 flex flex-col justify-center px-4 py-6 sm:px-10 sm:py-10 lg:col-span-5 lg:px-12 xl:px-16 bg-[#080B12]">
-          <div className="max-w-xl space-y-4 sm:space-y-6">
+        <div className="relative z-10 flex flex-col justify-center px-4 py-6 sm:px-10 sm:py-10 lg:col-span-5 lg:px-10 xl:px-12 bg-[#080B12]">
+          <div className="w-full max-w-2xl space-y-4 sm:space-y-6">
             <div className="space-y-2 sm:space-y-3">
               <p className="text-xs sm:text-sm font-medium tracking-wide text-[#E6A15C]">
                 Nightly Sleep Edition
@@ -86,8 +86,8 @@ export function HeroSplitSection({
               </p>
             </div>
 
-            <p className="hidden sm:block text-sm leading-relaxed text-[#A8A199] text-balance">
-              <KoreanCopy text={greeting} />
+            <p className="hidden sm:block text-[13px] xl:text-sm leading-relaxed text-[#A8A199] break-keep">
+              <KoreanCopy preserveParagraph text={greeting} />
             </p>
 
             {/* Live Moon Phase Astronomical Status */}
