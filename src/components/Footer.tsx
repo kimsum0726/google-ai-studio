@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import { GNB_ITEMS, SectionId } from '../types/navigation';
 
 interface FooterProps {
@@ -91,8 +91,17 @@ export function Footer({
           </div>
         </div>
 
-        <div className="border-t border-[rgba(243,236,225,0.08)] pt-5 flex flex-col gap-1.5 text-[11px] text-[#7D776F] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Soundscape Studio. All nights reserved.</span>
+        <div className="border-t border-[rgba(243,236,225,0.08)] pt-5 flex flex-col gap-2 text-[11px] text-[#7D776F] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span>© 2026 Soundscape Studio. All nights reserved.</span>
+            <span aria-hidden="true" className="text-[rgba(243,236,225,0.2)]">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#D8D1C7]">
+              <Sparkles className="h-3 w-3 text-[#E6A15C] shrink-0" aria-hidden="true" />
+              <span>이 웹사이트와 모든 이미지는 AI를 활용해 제작되었습니다 (Made with AI)</span>
+            </span>
+          </div>
           <span className="text-[#9E978D]">
             Lunar Phase Data synced via USNO Astronomy API
           </span>

@@ -83,7 +83,7 @@ export function SoundMixerSection({
         {/* Section Header + Global Quick Utilities */}
         <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1 sm:space-y-1.5 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs text-[#E6A15C] font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#E6A15C] font-medium">
               <span>02. 사운드 라이브러리</span>
               <span aria-hidden="true" className="text-[#A8A199]">
                 ·
@@ -91,6 +91,10 @@ export function SoundMixerSection({
               <span className="font-mono-num text-[#D8D1C7]">
                 {activeCount} / {SOUND_TRACKS.length} 활성 중
               </span>
+              <span aria-hidden="true" className="text-[#A8A199]">
+                ·
+              </span>
+              <span className="text-[#C7BFA9]">모든 카드 이미지는 AI로 생성되었습니다</span>
             </div>
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F3ECE1] text-balance">
               포근한 밤을 채우는 14가지 소리

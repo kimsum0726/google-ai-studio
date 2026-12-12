@@ -207,6 +207,11 @@ export function SoundChannelCard({
           className="absolute inset-0 bg-gradient-to-t from-[#10131C] via-[#10131C]/42 to-transparent"
         />
 
+        {/* Top-Left AI Image Disclosure Label */}
+        <span className="pointer-events-none absolute top-2 left-2 sm:top-3 sm:left-3 rounded-md border border-[rgba(243,236,225,0.16)] bg-[#0A0D14]/78 px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-medium text-[#D8D1C7]">
+          AI 이미지
+        </span>
+
         {/* Top-Right Power & Live Wave Indicator Button */}
         <div
           className={`absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex min-h-[26px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold transition-colors ${

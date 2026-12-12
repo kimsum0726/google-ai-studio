@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Play, Pause } from 'lucide-react';
+import { ArrowRight, Play, Pause, Sparkles } from 'lucide-react';
 import { EmberCanvas } from './EmberCanvas';
 import { HERO_SPLIT_IMAGE_PATH } from '../data/tracks';
 import { SectionId } from '../types/navigation';
@@ -64,6 +64,12 @@ export function HeroSplitSection({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B12] via-transparent to-transparent lg:hidden"
           />
+
+          {/* Clear AI-Generated Image Disclosure Caption */}
+          <div className="pointer-events-none absolute bottom-3 left-3 sm:bottom-5 sm:left-5 z-10 inline-flex items-center gap-1.5 rounded-lg border border-[rgba(243,236,225,0.16)] bg-[#0A0D14]/82 px-2.5 py-1 text-[11px] font-medium text-[#E9E0D2] backdrop-blur-sm">
+            <Sparkles className="h-3 w-3 text-[#E6A15C] shrink-0" aria-hidden="true" />
+            <span>AI 생성 이미지 (AI-Generated)</span>
+          </div>
         </div>
 
         {/* Right 45% (5 cols): Editorial Brand Typography & Clean CTAs */}
